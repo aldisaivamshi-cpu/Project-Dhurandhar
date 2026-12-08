@@ -1,0 +1,641 @@
+
+/* =================================
+   PROJECT DHURANDHAR
+   CINEMATIC DARK UI
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --red: #ff202d;
+    --dark-red: #a90012;
+    --bg: #070707;
+    --card: #121212;
+    --text: #f5f5f5;
+    --muted: #a5a5a5;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 7, 7, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 32, 45, 0.4);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+nav {
+    min-height: 85px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav span:first-child {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--red);
+    margin-right: auto;
+    letter-spacing: 1px;
+}
+
+nav a {
+    position: relative;
+    color: #d6d6d6;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -8px;
+    left: 0;
+    background: var(--red);
+    transition: width 0.3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #ff2937, #b90014);
+    color: white;
+    border: 1px solid #ff4853;
+    padding: 13px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 32, 45, 0.2);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(255, 32, 45, 0.5);
+    background: linear-gradient(135deg, #ff4652, #e0001a);
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    position: relative;
+    min-height: 500px;
+    padding: 85px 7%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(160, 0, 15, 0.38),
+            transparent 45%
+        ),
+        linear-gradient(115deg, #080808 35%, #190508 100%);
+
+    border-bottom: 1px solid rgba(255, 32, 45, 0.5);
+}
+
+/* Hero content positioning */
+
+.hero > *:not(.operation-status) {
+    position: relative;
+    z-index: 2;
+    max-width: 58%;
+}
+
+/* Hero list */
+
+.hero ul {
+    margin-left: 20px;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Hero heading */
+
+.hero h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 20px 0;
+
+    background: linear-gradient(90deg, #ffffff, #ff3945);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Hero paragraph */
+
+.hero p {
+    max-width: 650px;
+    font-size: 17px;
+    color: #bcbcbc;
+    margin-bottom: 22px;
+}
+
+/* Hero buttons */
+
+.hero button {
+    margin: 8px 10px 8px 0;
+    min-width: 170px;
+}
+
+/* =================================
+   OPERATION ACTIVE HUD
+================================= */
+
+.operation-status {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 350px;
+    height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1;
+}
+
+/* Main circle */
+
+.hud-circle {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid rgba(255, 32, 45, 0.35);
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        circle,
+        rgba(150, 0, 15, 0.12),
+        transparent 70%
+    );
+
+    box-shadow:
+        0 0 40px rgba(255, 0, 25, 0.12),
+        inset 0 0 40px rgba(255, 0, 25, 0.08);
+}
+
+/* Rotating outer ring */
+
+.hud-circle::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+
+    border: 1px dashed rgba(255, 32, 45, 0.35);
+    border-radius: 50%;
+
+    animation: rotateHUD 25s linear infinite;
+}
+
+/* OPERATION text */
+
+.status-label {
+    color: #eeeeee;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+/* ACTIVE text */
+
+.hud-circle h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--red);
+    letter-spacing: 3px;
+
+    background: none;
+    -webkit-text-fill-color: var(--red);
+
+    text-shadow:
+        0 0 10px rgba(255, 0, 30, 0.7),
+        0 0 25px rgba(255, 0, 30, 0.5);
+
+    margin: 5px 0;
+}
+
+/* =================================
+   HUD ANIMATION
+================================= */
+
+@keyframes rotateHUD {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================
+   MOTIVATION TEXT
+================================= */
+
+.motivation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 30px !important;
+
+    color: white;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 15px !important;
+}
+
+.motivation span:nth-child(odd) {
+    color: var(--red);
+}
+
+/* =================================
+   MISSION CARDS
+================================= */
+
+.mission {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    padding: 75px 6%;
+}
+
+.mission article {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    min-height: 240px;
+
+    background: linear-gradient(145deg, #191919, #0c0c0c);
+    border: 1px solid #4c171c;
+    border-radius: 15px;
+
+    transition: 0.35s ease;
+}
+
+.mission article::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -70px;
+    bottom: -100px;
+
+    background: var(--red);
+    opacity: 0.12;
+    filter: blur(65px);
+
+    transition: 0.35s;
+}
+
+.mission article:hover {
+    transform: translateY(-8px);
+    border-color: var(--red);
+    box-shadow: 0 10px 35px rgba(255, 32, 45, 0.13);
+}
+
+.mission article:hover::before {
+    opacity: 0.3;
+}
+
+.mission h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.mission span {
+    display: inline-block;
+    padding: 8px 13px;
+    margin: 5px 4px 5px 0;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #393939;
+    border-radius: 6px;
+
+    color: #e5e5e5;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.mission span:hover {
+    background: rgba(255, 32, 45, 0.15);
+    border-color: var(--red);
+    color: white;
+}
+
+.mission button {
+    margin-top: 25px;
+}
+
+/* =================================
+   FEATURES
+================================= */
+
+.features {
+    padding: 65px 6%;
+    background: linear-gradient(180deg, #111111, #090909);
+    border-top: 1px solid #351015;
+    border-bottom: 1px solid #351015;
+}
+
+.features h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    margin-bottom: 35px;
+    padding-left: 18px;
+    border-left: 5px solid var(--red);
+}
+
+.features ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.features ul span {
+    flex: 1;
+    min-width: 180px;
+    padding: 22px 15px;
+    text-align: center;
+
+    background: #171717;
+    border: 1px solid #292929;
+    border-bottom: 3px solid var(--red);
+    border-radius: 10px;
+
+    color: #dedede;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.features ul span:hover {
+    transform: translateY(-6px);
+    background: #241013;
+    box-shadow: 0 5px 25px rgba(255, 32, 45, 0.12);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    padding: 45px 6%;
+    background: #050505;
+    border-top: 1px solid #5b1017;
+}
+
+footer h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    color: white;
+    margin-bottom: 22px;
+}
+
+.social-media {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-media a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: fit-content;
+
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.social-media a:hover {
+    color: var(--red);
+    transform: translateX(6px);
+}
+
+.social-media img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero h2,
+.hero p,
+.hero button,
+.mission article,
+.features h2 {
+    animation: fadeIn 0.8s ease both;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav span:first-child {
+        width: 100%;
+    }
+
+    nav button {
+        margin-left: 0 !important;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 55px 6%;
+    }
+
+    .hero > *:not(.operation-status) {
+        max-width: 100%;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    /* Move HUD below the hero text */
+
+    .operation-status {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+
+        width: 220px;
+        height: 220px;
+
+        margin: 40px auto 20px;
+    }
+
+    .status-label {
+        font-size: 16px;
+        letter-spacing: 3px;
+    }
+
+    .hud-circle h2 {
+        font-size: 27px;
+    }
+
+    .mission {
+        grid-template-columns: 1fr;
+        padding: 45px 5%;
+    }
+
+    .mission article {
+        padding: 25px;
+    }
+
+    .features {
+        padding: 45px 5%;
+    }
+
+    .features ul {
+        flex-direction: column;
+    }
+
+    .features ul span {
+        width: 100%;
+    }
+
+    .motivation {
+        gap: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 420px) {
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .operation-status {
+        width: 190px;
+        height: 190px;
+    }
+
+    .status-label {
+        font-size: 14px;
+    }
+
+    .hud-circle h2 {
+        font-size: 24px;
+    }
+
+    .mission h2 {
+        font-size: 19px;
+    }
+}

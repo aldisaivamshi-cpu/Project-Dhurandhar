@@ -1,0 +1,231 @@
+
+/* =====================================
+   PROJECT DHURANDHAR
+   SIGNUP PAGE - CINEMATIC DARK UI
+===================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+    --background: #070707;
+    --card: #121212;
+    --red: #ff202d;
+    --dark-red: #a90012;
+    --white: #ffffff;
+    --muted: #a5a5a5;
+    --border: #292929;
+}
+
+/* BODY */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 22px 6%;
+    border-bottom: 1px solid var(--border);
+    background: #090909;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.brand {
+    color: var(--red);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--red);
+}
+
+/* WELCOME SECTION */
+.content {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.content h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.content p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.content a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.content a:hover {
+    text-decoration: underline;
+}
+
+/* SIGNUP FORM */
+.signup-form {
+    width: 100%;
+    max-width: 450px;
+    margin: 10px auto 50px;
+    padding: 35px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* FORM HEADING */
+.signup-form h2 {
+    text-align: center;
+    color: var(--red);
+    font-size: 28px;
+    margin-bottom: 28px;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* INPUT FIELDS */
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+
+    background: #090909;
+    color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #777777;
+}
+
+.form-group input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 10px rgba(255, 32, 45, 0.2);
+}
+
+/* REGISTER BUTTON */
+.signup-form button {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--red);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-form button:hover {
+    background: var(--dark-red);
+    box-shadow: 0 0 15px rgba(255, 32, 45, 0.35);
+    transform: translateY(-2px);
+}
+
+/* LOGIN LINK */
+.login-link {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.login-link a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 20px;
+    }
+
+    .navbar nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .content {
+        padding: 40px 15px 25px;
+    }
+
+    .content h1 {
+        font-size: 24px;
+    }
+
+    .signup-form {
+        width: calc(100% - 30px);
+        padding: 25px 20px;
+        margin: 10px auto 35px;
+    }
+}

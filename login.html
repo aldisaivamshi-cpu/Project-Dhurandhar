@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="login.css" />
+    <title>login page</title>
+  </head>
+  <body>
+    <header class="navbar">
+      <nav>
+        <span style="font-size: 24px">Project Dhurandhar</span>
+        <span><a href="index.html">Home</a></span>
+        <span><a href="login.html">Login/signin</a></span>
+        <span><a href="signup.html">SignUp/Register</a></span>
+      </nav>
+      <main class="content">
+        <h1>Welcome to the Project Dhurandhar Login Page.</h1>
+        <p>Please enter your credentials to log in.</p>
+        <p>
+          if you don't have an account, please
+          <a href="signup.html">sign up</a>.
+        </p>
+      </main>
+    </header>
+    <form class="login-form" style="margin-top: 20px">
+      <h1>Login</h1>
+      <input
+        type="text"
+        placeholder="Username"
+        name="username"
+        required
+      /><br />
+      <input
+        type="password"
+        placeholder="Password"
+        name="password"
+        required
+      /><br />
+      <span
+        ><h5>
+          <button type="submit">Login</button>
+          <div class="remember-me">
+    <label>
+        <input type="checkbox" name="remember">
+        Remember me
+    </label>
+</div>
+        </h5></span
+      >
+
+      <ul type="Circle">
+        <li>
+          If you forgort the password then CLICK here
+          <a href="forgot_password.html">Forgot Password?</a>
+        </li>
+      </ul>
+
+      <footer class="social-login" style="margin-top: 2cm;">
+        <p> *You can also login with your social media accounts.*</p>
+          
+          <img src="Pasted image.png" alt="Google Icon"  class = "social-icon"/><h5 style="margin-top:0%;">Google</h5>
+          <img src="Pasted image (4).png" alt="GitHub Icon"  class = "social-icon"/><h5 style="margin-top:0%;">GitHub</h5>
+          
+      </footer>
+    </form>
+  </body>
+</html>
