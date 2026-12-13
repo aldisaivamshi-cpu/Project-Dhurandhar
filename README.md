@@ -1,2 +1,2 @@
 # Project-Dhurandhar
-this is a website to learn any thing using mission based learning. 
+It is a mission based learning website to learn full-stack development 
