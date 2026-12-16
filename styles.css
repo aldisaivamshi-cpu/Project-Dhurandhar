@@ -760,3 +760,20 @@ header, .mission article, .features ul span, footer, .hud-circle {
   .hud-circle::after { display: none; }
   .operation-status::before, .operation-status::after { animation: none; }
 }
+
+/* Accessible CTA links */
+a.btn {
+  display: inline-block; font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #ff2937, #b90014); color: #fff;
+  border: 1px solid #ff4853; padding: 13px 25px; border-radius: 7px;
+  font-size: 14px; font-weight: 700; letter-spacing: .5px;
+  text-decoration: none; cursor: pointer; box-shadow: 0 0 15px rgba(255,32,45,.2);
+  transition: .3s ease;
+}
+a.btn:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(255,32,45,.5); }
+.hero > h1 {
+  font-family: 'Orbitron', sans-serif; font-size: clamp(30px, 4vw, 55px);
+  font-weight: 800; line-height: 1.2; margin: 20px 0;
+  background: linear-gradient(90deg, #fff, #ff3945);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
