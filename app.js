@@ -64,3 +64,16 @@ document.addEventListener('submit', (e) => {
 addEventListener('pageshow', render);
 addEventListener('storage', render);
 render();
+
+// Three-dot menu (shown only on small screens by responsive.css)
+$$('nav').forEach((nav) => {
+  const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'menu-toggle', textContent: '⋮' });
+  toggle.setAttribute('aria-label', 'Menu');
+  const set = (open) => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); };
+  set(false);
+  toggle.addEventListener('click', () => set(!nav.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  nav.classList.add('has-menu');
+  nav.firstElementChild.after(toggle);
+});
