@@ -3,30 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Learn full-stack web development through Project Dhurandhar's structured missions, practical coding exercises, and real-world projects for students preparing for internships." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://aldisaivamshi-cpu.github.io/Project-Dhurandhar/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Project Dhurandhar | Mission-Based Full-Stack Learning" />
-    <meta property="og:description" content="Learn full-stack development through structured missions, coding practice, and real-world projects." />
-    <meta property="og:url" content="https://aldisaivamshi-cpu.github.io/Project-Dhurandhar/" />
-    <meta property="og:site_name" content="Project Dhurandhar" />
+    <meta
+      name="description"
+      content="This is a mission based learning website for students to learn tech skills for internships."
+    />
     <meta name="author" content="Project Dhurandhar" />
+    <meta
+      name="keywords"
+      content="Project Dhurandhar, learning, tech skills, internships, students"
+    />
     <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
-    <link rel="icon" href="images/D_icon.png" />
+    <link rel="icon" href="images/favicon.png" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Project Dhurandhar | Mission-Based Full-Stack Learning</title>
-  </head>
+    <title>Project Dhurandhar</title>
+  <link rel="stylesheet" href="responsive.css">
+<script type="module" src="app.js"></script>
+</head>
   <body>
     <header>
       <nav>
         <span style="font-size: 24px">Project Dhurandhar</span>
         <span><a href="index.html">Home</a></span>
+<a href="part1.html">Part 1</a>
+<a href="part2.html" data-part2>Part 2</a>
         <span><a href="mission.html">Mission</a></span>
-        <span><a href="My Progress.html">My Progress</a></span>
+        <span><a href="my_progress.html">My Progress</a></span>
         <span><a href = "login.html">Login/signin</a></span>
         <span><a href = "signup.html">SignUp/Register</a></span>
-        <a class="btn" href="mission.html">Start Mission</a>
+        <button class="btn" data-href="part1.html">Start Mission</button>
       </nav>
     </header>
     <main>
@@ -42,16 +46,16 @@
             Full Stack Training Program
           </li>
         </ul>
-        <h1>Welcome to Project Dhurandhar</h1>
+        <h2>Welcome to Project Dhurandhar</h2>
         <p type="mission" style="margin-top: 20px; font-size: 18px">
           Project Dhurandhar is a mission-based learning website designed to
           help students learn tech skills for internships. Our platform provides
           a structured learning path with hands-on projects and real-world
           challenges.
         </p>
-        <a class="btn" href="mission.html">Start Mission</a>
-        <a class="btn" href="mission.html">
-          Explore The Program</a
+        <button class="btn" placeholder="Start Mission" data-href="part1.html">Start Mission</button>
+        <button class="btn" placeholder="Explore The Program" data-href="mission.html">
+          Explore The Program</button
         ><br />
         <div class="motivation" style="margin-top: 20px; font-size: 18px">
           <span>.</span>
@@ -74,7 +78,7 @@
           <span>CSS</span>
           <span>JavaScript</span>
           <span>React</span><br />
-          <a class="btn" href="mission.html">Start Part 1</a>
+          <button data-href="part1.html">Start Part 1</button>
         </article>
         <article class="part2">
           <h2>Part 2: Back-End Development</h2>
@@ -83,7 +87,7 @@
           <span>Database</span>
           <span>API's</span>
           <span>Authentication</span><br />
-          <a class="btn" href="mission.html">Start Part 2</a>
+          <button data-part2 data-href="part2.html">Start Part 2</button>
         </article>
       </section>
 

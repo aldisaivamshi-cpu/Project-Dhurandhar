@@ -3,17 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, follow" />
     <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
     <link rel="stylesheet" href="login.css" />
-     <link rel="icon" href="images/D_icon.png" />
-    <title>Login | Project Dhurandhar</title>
-  </head>
+     <link rel="icon" href="images/favicon.png" />
+    <title>login page</title>
+  <link rel="stylesheet" href="responsive.css">
+<script type="module" src="app.js"></script>
+</head>
   <body>
     <header class="navbar">
       <nav>
         <span style="font-size: 24px">Project Dhurandhar</span>
         <span><a href="index.html">Home</a></span>
+<a href="part1.html">Part 1</a>
+<a href="part2.html" data-part2>Part 2</a>
         <span><a href="login.html">Login/signin</a></span>
         <span><a href="signup.html">SignUp/Register</a></span>
       </nav>
@@ -26,7 +29,7 @@
         </p>
       </main>
     </header>
-    <form class="login-form" style="margin-top: 20px">
+    <form method="post" class="login-form" style="margin-top: 20px">
       <h1>Login</h1>
       <input
         type="text"
@@ -52,11 +55,7 @@
         </h5></span
       >
 
-      <ul type="Circle">
-        <li>
-          Password recovery is not available yet. Please contact the Project Dhurandhar team.
-        </li>
-      </ul>
+      <p>Password reset will be added with the backend.</p>
 
       <footer class="social-login" style="margin-top: 2cm;">
         <p> *You can also login with your social media accounts.*</p>

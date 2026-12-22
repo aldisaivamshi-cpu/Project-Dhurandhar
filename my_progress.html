@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
+  <title>My Progress</title>
+  <link rel="stylesheet" href="mission.css" />
+  <link rel="stylesheet" href="progress.css">
+   <link rel="icon" href="images/favicon.png" />
+<link rel="stylesheet" href="responsive.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <span style="font-size: 24px">Project Dhurandhar</span>
+      <a href="index.html">Home</a>
+<a href="part1.html">Part 1</a>
+<a href="part2.html" data-part2>Part 2</a>
+      <a href="mission.html">Mission</a>
+      <a href="my_progress.html" aria-current="page">My Progress</a>
+      <a href="login.html">Login/signin</a>
+      <a href="signup.html">SignUp/Register</a>
+      <button type="button" data-href="part1.html">Start Mission</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h4>Mission Report</h4>
+      <h1>My Progress</h1>
+      <p>Track your skills and see what to complete next.</p>
+      <label for="overall" data-text="percent">Overall completion: 0%</label>
+      <progress id="overall" data-overall value="0" max="100"></progress>
+    </section>
+
+    <section class="stats">
+      <div><strong data-text="done">0 / 9</strong>Skills completed</div>
+<div><strong data-text="left">9</strong>Skills remaining</div>
+</section>
+
+    <section class="missions">
+      <article>
+        <h2>Frontend</h2>
+        <ul class="skills">
+          <li data-skill="html">HTML5 <span>100%</span><progress value="100" max="100"></progress></li>
+          <li data-skill="css">CSS3 <span>100%</span><progress value="100" max="100"></progress></li>
+          <li data-skill="javascript">JavaScript <span>30%</span><progress value="30" max="100"></progress></li>
+          <li data-skill="react">React <span>0%</span><progress value="0" max="100"></progress></li>
+        </ul>
+        <button type="button" data-href="part1.html">Continue Part 1</button>
+      </article>
+
+      <article>
+        <h2>Backend</h2>
+        <ul class="skills">
+          <li data-skill="python">Python <span>0%</span><progress value="0" max="100"></progress></li>
+          <li data-skill="fastapi">FastAPI <span>0%</span><progress value="0" max="100"></progress></li>
+          <li data-skill="database">Database <span>0%</span><progress value="0" max="100"></progress></li>
+          <li data-skill="apis">API's <span>0%</span><progress value="0" max="100"></progress></li>
+          <li data-skill="authentication">Authentication <span>0%</span><progress value="0" max="100"></progress></li>
+        </ul>
+        <button type="button" data-part2 data-href="part2.html">Start Backend</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <h3>Connect with me</h3>
+    <div class="social-media">
+      <a href="https://www.linkedin.com/in/sai-vamshi-aldi-8b3497384/"><img src="images/Pasted image (3).png" alt="" />LinkedIn</a>
+      <a href="https://github.com/aldisaivamshi-cpu"><img src="images/Pasted image (4).png" alt="" />GitHub</a>
+      <a href="https://www.instagram.com/sai_vamshi005"><img src="images/Pasted image (2).png" alt="" />Instagram</a>
+    </div>
+  </footer>
+</body>
+</html>

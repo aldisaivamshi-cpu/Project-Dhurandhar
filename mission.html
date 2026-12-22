@@ -3,24 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore Project Dhurandhar's frontend and backend learning missions in HTML, CSS, JavaScript, React, Python, FastAPI, databases, and APIs." />
-    <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
-    <link rel="canonical" href="https://aldisaivamshi-cpu.github.io/Project-Dhurandhar/mission.html" />
     <link rel="stylesheet" href="mission.css">
-     <link rel="icon" href="images/D_icon.png" />
-    <title>Learning Missions | Project Dhurandhar</title>
-  </head>
+     <link rel="icon" href="images/favicon.png" />
+    <title>Mission</title>
+  <link rel="stylesheet" href="responsive.css">
+<script type="module" src="app.js"></script>
+</head>
   <body>
       <header>
         <nav>
           <span style="font-size: 24px">Project Dhurandhar</span>
           <span><a href="index.html">Home</a></span>
+<a href="part1.html">Part 1</a>
+<a href="part2.html" data-part2>Part 2</a>
           <span><a href="mission.html">Mission</a></span>
-          <span><a href="My Progress.html">My Progress</a></span>
+          <span><a href="my_progress.html">My Progress</a></span>
           <span><a href="login.html">Login/signin</a></span>
           <span><a href="signup.html">SignUp/Register</a></span>
-          <button class="btn">Start Mission</button>
+          <button class="btn" data-href="part1.html">Start Mission</button>
         </nav>
       </header>
 
@@ -29,8 +30,8 @@
           <h4>Your Mission</h4>
           <h1>Mission : Learn.Build.Grow</h1>
           <p>Complete the mission , unlock skills and become a professional developer.</p>
-          <button type="button">Start Learning</button>
-          <button type="button">View Progress</button>
+          <button type="button" data-href="part1.html">Start Learning</button>
+          <button type="button" data-href="my_progress.html">View Progress</button>
 
           <div class="motivation">
             "Dream Big....<br/>
@@ -45,10 +46,10 @@
             <p>Master the web technologies first!</p>
             <h4>Part1</h4>
             <div class="technology-grid">
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5 logo"><span>HTML5</span></button>
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3 logo"><span>CSS3</span></button>
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript logo"><span>JavaScript</span></button>
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React logo"><span>React</span></button>
+              <button class="technology-button" type="button" data-href="part1.html#html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="HTML5 logo"><span>HTML5</span></button>
+              <button class="technology-button" type="button" data-href="part1.html#css"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="CSS3 logo"><span>CSS3</span></button>
+              <button class="technology-button" type="button" data-href="part1.html#javascript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript logo"><span>JavaScript</span></button>
+              <button class="technology-button" type="button" data-href="part1.html#react"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="React logo"><span>React</span></button>
             </div>
           </article>
 
@@ -57,18 +58,18 @@
             <p>Power the logic behind the scenes!</p>
             <h4>Part2</h4>
             <div class="technology-grid">
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python logo"><span>Python</span></button>
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI logo"><span>FastAPI</span></button>
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo"><span>Database</span></button>
-              <button class="technology-button" type="button"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="Swagger API logo"><span>REST APIs</span></button>
-              <button class="technology-button" type="button"><span class="auth-symbol" aria-hidden="true">⌑</span><span>Authentication</span></button>
+              <button class="technology-button" type="button" data-href="part2.html#python" data-part2><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/python/python-original.svg" alt="Python logo"><span>Python</span></button>
+              <button class="technology-button" type="button" data-href="part2.html#fastapi" data-part2><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/fastapi/fastapi-original.svg" alt="FastAPI logo"><span>FastAPI</span></button>
+              <button class="technology-button" type="button" data-href="part2.html#database" data-part2><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo"><span>Database</span></button>
+              <button class="technology-button" type="button" data-href="part2.html#apis" data-part2><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/swagger/swagger-original.svg" alt="Swagger API logo"><span>REST APIs</span></button>
+              <button class="technology-button" type="button" data-href="part2.html#authentication" data-part2><span class="auth-symbol" aria-hidden="true">⌑</span><span>Authentication</span></button>
             </div>
           </article>
 
           <aside class="progress-card">
             <h4>Your Progress</h4>
-            <progress value="20" max="100"></progress><br/><br/>
-            <button type="button">View Details</button>
+            <progress data-overall value="0" max="100"></progress><br/><br/>
+            <button type="button" data-href="my_progress.html">View Details</button>
           </aside>
         </section>
 
