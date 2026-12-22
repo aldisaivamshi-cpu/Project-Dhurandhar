@@ -1,8 +1,6 @@
 // Demo progress only: localStorage can be edited by anyone, so verify on a server later.
 const KEY = 'dhurandhar.progress';
-const P1 = ['html', 'css', 'javascript', 'react'];
-const P2 = ['python', 'fastapi', 'database', 'apis', 'authentication'];
-const LOCKED = 'Go and complete the previous tasks in Part 1. Then you can continue with Part 2.';
+const IDS = ['html', 'css', 'javascript', 'react', 'python', 'fastapi', 'database', 'apis', 'authentication'];
 const $$ = (s) => document.querySelectorAll(s);
 let memory = [];
 
@@ -30,13 +28,8 @@ const say = (text) => {
 
 function render() {
   const done = load();
-  const open = P1.every((id) => done.has(id));
-  const has = (id) => done.has(id) && (P1.includes(id) || open);
-  const count = [...P1, ...P2].filter(has).length;
-  $$('[data-part2]').forEach((el) => {
-    el.classList.toggle('locked', !open);
-    el.classList.toggle('unlocked', open);
-  });
+  const has = (id) => done.has(id);
+  const count = IDS.filter(has).length;
   $$('[data-done]').forEach((b) => {
     b.textContent = has(b.dataset.done) ? 'Completed (undo)' : 'Mark complete';
     b.setAttribute('aria-pressed', has(b.dataset.done));
@@ -51,14 +44,11 @@ function render() {
   $$('[data-text]').forEach((el) => {
     el.textContent = { percent: `Overall completion: ${percent}%`, done: `${count} / 9`, left: 9 - count }[el.dataset.text];
   });
-  $$('[data-gate]').forEach((el) => { el.hidden = open; });
-  $$('[data-content]').forEach((el) => { el.hidden = !open; });
 }
 
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-part2], [data-href], [data-done]');
+  const el = e.target.closest('[data-href], [data-done]');
   if (!el) return;
-  if (el.matches('.locked')) { e.preventDefault(); say(LOCKED); return; }
   if (el.dataset.done) {
     const done = load();
     if (!done.delete(el.dataset.done)) done.add(el.dataset.done);
