@@ -53,6 +53,7 @@ document.querySelectorAll('[data-project-submit]').forEach((form) => {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    event.stopPropagation();
     const repoUrl = input.value.trim().replace(/\/$/, '');
     if (!isGitHubRepositoryUrl(repoUrl)) {
       input.setCustomValidity('Enter a repository URL like https://github.com/username/project.');
@@ -81,6 +82,7 @@ document.querySelectorAll('[data-quiz]').forEach((form) => {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    event.stopPropagation();
     let score = 0;
     answers.forEach((answer, index) => {
       const selected = form.querySelector(`input[name="${id}-q${index + 1}"]:checked`);
