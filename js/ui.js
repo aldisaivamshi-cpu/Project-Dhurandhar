@@ -211,7 +211,7 @@ function renderMyProgress(state) {
   if (p2Summary) {
     p2Summary.textContent = part2.unlocked
       ? `${part2.done} / ${part2.total} (${part2.percent}%)`
-      : `Locked (0 / ${part1.total} → ${part1.done} / ${part1.total} Part 1)`;
+      : `Locked (0 / ${part2.total} → ${part1.done} / ${part1.total} Part 1)`;
   }
   if (p2Notice) {
     p2Notice.hidden = part2.unlocked;
