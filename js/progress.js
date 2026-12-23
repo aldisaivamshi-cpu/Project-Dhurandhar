@@ -93,3 +93,38 @@ export function toggleChapterCompletion(state, chapterId) {
 
   return { state: nextState, changed: true, blocked: false };
 }
+
+export function toggleLessonCompletion(state, chapterId, lessonId) {
+  const chapter = CHAPTER_BY_ID[chapterId];
+  if (!chapter || chapter.part !== 1 || !/^\d+$/.test(String(lessonId))) {
+    return { state, changed: false };
+  }
+
+  const number = Number(lessonId);
+  if (number < 1 || number > 14) return { state, changed: false };
+
+  const nextState = structuredClone(state);
+  const current = nextState.chapters[chapterId] ?? {
+    completed: false,
+    completedAt: null,
+    lessonsDone: [],
+  };
+  const done = new Set(current.lessonsDone ?? []);
+  if (current.completed && done.size === 0) {
+    for (let index = 1; index <= 14; index += 1) done.add(String(index));
+  }
+  const key = String(number);
+  if (done.has(key)) done.delete(key);
+  else done.add(key);
+
+  const lessonsDone = [...done].sort((a, b) => Number(a) - Number(b));
+  const completed = lessonsDone.length === 14;
+  nextState.chapters[chapterId] = {
+    ...current,
+    lessonsDone,
+    completed,
+    completedAt: completed ? (current.completedAt || new Date().toISOString()) : null,
+  };
+  nextState.xp = computeXp(nextState);
+  return { state: nextState, changed: true };
+}

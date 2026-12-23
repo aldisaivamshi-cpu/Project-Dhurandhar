@@ -41,7 +41,7 @@ export function sanitizeState(raw) {
           completed: Boolean(entry.completed),
           completedAt: typeof entry.completedAt === 'string' ? entry.completedAt : null,
           lessonsDone: Array.isArray(entry.lessonsDone)
-            ? entry.lessonsDone.filter((item) => typeof item === 'string')
+            ? [...new Set(entry.lessonsDone.filter((item) => typeof item === 'string' && /^(?:[1-9]|1[0-4])$/.test(item)))]
             : [],
         };
       }

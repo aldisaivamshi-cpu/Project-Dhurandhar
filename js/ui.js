@@ -1,4 +1,4 @@
-import { ALL_CHAPTERS, CHAPTER_BY_ID, getAdjacentChapters, PART_2_IDS } from './curriculum.js';
+import { ALL_CHAPTERS, CHAPTER_BY_ID, getAdjacentChapters, PART_1_CHAPTERS, PART_2_IDS } from './curriculum.js?v=lessonprogress';
 import {
   getMissingPart1Chapters,
   getNextChapter,
@@ -8,6 +8,7 @@ import {
 } from './progress.js';
 
 const $$ = (selector, root = document) => root.querySelectorAll(selector);
+const PART_1_IDS_FOR_PROGRESS = new Set(PART_1_CHAPTERS.map((chapter) => chapter.id));
 
 let toastTimer = null;
 
@@ -188,12 +189,50 @@ function renderMyProgress(state) {
 
   $$('[data-skill]').forEach((li) => {
     const id = li.dataset.skill;
-    const value = state.chapters[id]?.completed ? 100 : 0;
+    const completedLessons = state.chapters[id]?.completed
+      ? 14
+      : new Set(state.chapters[id]?.lessonsDone ?? []).size;
+    const value = PART_1_IDS_FOR_PROGRESS.has(id)
+      ? Math.round((completedLessons / 14) * 100)
+      : state.chapters[id]?.completed ? 100 : 0;
     const span = li.querySelector('span');
     const prog = li.querySelector('progress');
-    if (span) span.textContent = `${value}%`;
+    if (span) span.textContent = PART_1_IDS_FOR_PROGRESS.has(id)
+      ? `${completedLessons} / 14 lessons · ${value}%`
+      : `${value}%`;
     if (prog) prog.value = value;
   });
+
+  const frontendDone = PART_1_IDS_FOR_PROGRESS.reduce((sum, id) => {
+    return sum + (state.chapters[id]?.completed ? 14 : new Set(state.chapters[id]?.lessonsDone ?? []).size);
+  }, 0);
+  const frontendTotal = PART_1_IDS_FOR_PROGRESS.size * 14;
+  const frontendPercent = Math.round((frontendDone / frontendTotal) * 100);
+  const overallProgress = document.querySelector('[data-lesson-overall]');
+  const overallLabel = document.querySelector('[data-lesson-percent]');
+  if (overallProgress) overallProgress.value = frontendPercent;
+  if (overallLabel) overallLabel.textContent = `Frontend lessons: ${frontendDone} / ${frontendTotal} (${frontendPercent}%)`;
+  const doneText = document.querySelector('[data-lesson-count-done]');
+  const leftText = document.querySelector('[data-lesson-count-left]');
+  if (doneText) doneText.textContent = `${frontendDone} / ${frontendTotal}`;
+  if (leftText) leftText.textContent = String(frontendTotal - frontendDone);
+  const frontendContinue = document.querySelector('[data-frontend-continue]');
+  if (frontendContinue) {
+    const nextTrack = PART_1_CHAPTERS.find((chapter) => {
+      const entry = state.chapters[chapter.id];
+      return !entry?.completed && new Set(entry?.lessonsDone ?? []).size < 14;
+    });
+    if (nextTrack) {
+      const completed = new Set(state.chapters[nextTrack.id]?.lessonsDone ?? []);
+      const nextLesson = Array.from({ length: 14 }, (_, index) => String(index + 1))
+        .find((number) => !completed.has(number)) ?? '1';
+      frontendContinue.href = `${nextTrack.url}#topic-${nextTrack.id}-${nextLesson}`;
+      frontendContinue.textContent = `Continue ${nextTrack.title.replace(/\d+$/, '').trim()} · Lesson ${nextLesson}`;
+    } else {
+      frontendContinue.href = 'mission.html#frontend';
+      frontendContinue.textContent = 'Frontend complete';
+    }
+  }
 
   const p1Summary = document.querySelector('[data-part1-summary]');
   if (p1Summary) {
@@ -348,6 +387,25 @@ export function renderAll(state) {
     btn.textContent = isDone ? 'Completed (undo)' : 'Mark complete';
     btn.setAttribute('aria-pressed', String(isDone));
   });
+
+  $$('[data-lesson-done]').forEach((btn) => {
+    const main = btn.closest('main.lesson');
+    const chapter = state.chapters[main?.dataset.chapterId];
+    const completed = chapter?.completed
+      || new Set(chapter?.lessonsDone ?? []).has(btn.dataset.lessonDone);
+    btn.textContent = completed ? 'Lesson complete · Undo' : 'Mark lesson complete';
+    btn.setAttribute('aria-pressed', String(Boolean(completed)));
+  });
+
+  const lessonMain = document.querySelector('main.lesson[data-chapter-id]');
+  if (lessonMain && PART_1_IDS_FOR_PROGRESS.has(lessonMain.dataset.chapterId)) {
+    const chapter = state.chapters[lessonMain.dataset.chapterId];
+    const completedLessons = chapter?.completed ? 14 : new Set(chapter?.lessonsDone ?? []).size;
+    const summary = lessonMain.querySelector('[data-track-summary]');
+    if (summary) {
+      summary.textContent = `${completedLessons} of 14 lessons complete. Mark each lesson complete as you finish it; quizzes and projects are optional.`;
+    }
+  }
 
   // [data-overall] progress elements
   $$('[data-overall]').forEach((el) => {
