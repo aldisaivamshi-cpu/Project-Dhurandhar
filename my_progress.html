@@ -11,9 +11,9 @@
   <title>My Progress | Project Dhurandhar</title>
   <link rel="icon" href="images/favicon.png" />
   <link rel="stylesheet" href="mission.css" />
-  <link rel="stylesheet" href="progress.css" />
+  <link rel="stylesheet" href="progress.css?v=lessonprogress" />
   <link rel="stylesheet" href="responsive.css" />
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=lessonprogress"></script>
 </head>
 <body>
   <header>
@@ -33,13 +33,13 @@
       <h4>Mission Report</h4>
       <h1>My Progress</h1>
       <p>Track your skills and see what to complete next.</p>
-      <label for="overall" data-text="percent">Overall completion: 0%</label>
-      <progress id="overall" data-overall value="0" max="100"></progress>
+      <p data-lesson-percent id="overall-label">Frontend lessons: 0 / 56 (0%)</p>
+      <progress id="overall" aria-labelledby="overall-label" data-lesson-overall value="0" max="100"></progress>
     </section>
 
     <section class="stats">
-      <div><strong data-text="done">0 / 9</strong>Skills completed</div>
-      <div><strong data-text="left">9</strong>Skills remaining</div>
+      <div><strong data-lesson-count-done>0 / 56</strong>Frontend lessons completed</div>
+      <div><strong data-lesson-count-left>56</strong>Frontend lessons remaining</div>
     </section>
 
     <section class="missions">
@@ -49,12 +49,12 @@
           <span class="status-pill status-unlocked" data-part1-summary>0 / 4 (0%)</span>
         </div>
         <ul class="skills">
-          <li data-skill="html">HTML5 <span>0%</span><progress value="0" max="100"></progress></li>
-          <li data-skill="css">CSS3 <span>0%</span><progress value="0" max="100"></progress></li>
-          <li data-skill="javascript">JavaScript <span>0%</span><progress value="0" max="100"></progress></li>
-          <li data-skill="react">React <span>0%</span><progress value="0" max="100"></progress></li>
+          <li data-skill="html"><a href="learn-html.html">HTML5</a><span>0 / 14 lessons · 0%</span><progress aria-label="HTML lesson progress" value="0" max="100"></progress></li>
+          <li data-skill="css"><a href="learn-css.html">CSS3</a><span>0 / 14 lessons · 0%</span><progress aria-label="CSS lesson progress" value="0" max="100"></progress></li>
+          <li data-skill="javascript"><a href="learn-javascript.html">JavaScript</a><span>0 / 14 lessons · 0%</span><progress aria-label="JavaScript lesson progress" value="0" max="100"></progress></li>
+          <li data-skill="react"><a href="learn-react.html">React</a><span>0 / 14 lessons · 0%</span><progress aria-label="React lesson progress" value="0" max="100"></progress></li>
         </ul>
-        <a class="btn" href="mission.html#frontend">Continue Frontend</a>
+        <a class="btn" data-frontend-continue href="learn-html.html#topic-html-1">Continue HTML · Lesson 1</a>
       </article>
 
       <article class="is-locked" data-backend-progress-card>

@@ -11,13 +11,13 @@ Part 1 is designed for learners who are new to web development:
 - `learn-javascript.html`: 14 lessons on programming basics, DOM behavior, state, storage and async code.
 - `learn-react.html`: 14 lessons on components, props, state, forms, effects and application design.
 
-Each track includes project milestones and quizzes after lessons 4, 8, 11 and 14. Learners can save a public GitHub repository URL for each project. Links and quiz results are currently stored in the browser on that device; account-based and cross-device storage will need a backend.
+Each track includes project milestones and quizzes after lessons 4, 8, 11 and 14. Learners can mark each lesson complete; completion is saved locally and updates that track's lesson count and progress bar. Finishing all 14 lessons completes the track. Learners can save a public GitHub repository URL for each project. Links, quiz results and lesson progress are currently stored in the browser on that device; account-based and cross-device storage will need a backend.
 
 ## Other pages
 
 - `index.html`: home page
 - `mission.html`: choose a learning track
-- `my_progress.html`: chapter completion
+- `my_progress.html`: per-lesson Frontend progress, track bars and chapter completion
 - `login.html`, `signup.html`: demo forms only
 - `images/`: site images and icons
 - `js/`: curriculum, progress, storage and interface modules

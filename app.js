@@ -1,12 +1,12 @@
-import { PART_2_IDS } from './js/curriculum.js';
-import { isPart2Unlocked, toggleChapterCompletion } from './js/progress.js';
-import { loadProgress, saveProgress } from './js/storage.js';
+import { PART_2_IDS } from './js/curriculum.js?v=lessonprogress';
+import { isPart2Unlocked, toggleChapterCompletion, toggleLessonCompletion } from './js/progress.js?v=lessonprogress';
+import { loadProgress, saveProgress } from './js/storage.js?v=lessonprogress';
 import {
   handleLockedMissionClick,
   initMobileMenus,
   renderAll,
   showToast,
-} from './js/ui.js';
+} from './js/ui.js?v=lessonprogress';
 
 const PART_2_SET = new Set(PART_2_IDS);
 
@@ -22,6 +22,23 @@ function syncAndRender(showStorageWarning = false) {
 }
 
 document.addEventListener('click', (e) => {
+  const lessonBtn = e.target.closest('[data-lesson-done]');
+  if (lessonBtn) {
+    const main = lessonBtn.closest('main.lesson');
+    const { state } = loadProgress();
+    const result = toggleLessonCompletion(state, main?.dataset.chapterId, lessonBtn.dataset.lessonDone);
+    if (result.changed) {
+      const saved = saveProgress(result.state);
+      currentState = saved.state;
+      renderAll(currentState);
+      const chapter = currentState.chapters[main.dataset.chapterId];
+      showToast(chapter.completed
+        ? 'All 14 lessons complete! This track is now complete.'
+        : `Lesson ${lessonBtn.dataset.lessonDone} saved. ${chapter.lessonsDone.length}/14 lessons complete.`);
+    }
+    return;
+  }
+
   const doneBtn = e.target.closest('[data-done]');
   if (doneBtn) {
     const id = doneBtn.dataset.done;
