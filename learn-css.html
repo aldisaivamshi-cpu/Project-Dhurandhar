@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CSS tutorial in Project Dhurandhar.">
+<meta name="description" content="CSS mission-based tutorial in Project Dhurandhar.">
 <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M">
 <title>CSS tutorial | Project Dhurandhar</title>
 <link rel="icon" href="images/favicon.png">
 <link rel="stylesheet" href="mission.css">
+<link rel="stylesheet" href="lessons.css">
 <link rel="stylesheet" href="responsive.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -23,14 +24,103 @@
     <a href="mission.html" class="btn nav-cta">Start Mission</a>
   </nav>
 </header>
-<main class="lesson" data-chapter-id="css">
-  <h1>CSS tutorial</h1>
-  <ol>
-    <li><strong>Selectors.</strong> Target elements, classes and ids.</li>
-    <li><strong>Box model.</strong> Content, padding, border and margin.</li>
-    <li><strong>Layout.</strong> Use flexbox, grid and media queries.</li>
-  </ol>
-  <button type="button" data-done="css">Mark complete</button>
+<main class="lesson lesson-library" data-chapter-id="css">
+  <p class="lesson-eyebrow">PART 1 · CSS</p>
+  <h1>CSS: Learn by building</h1>
+  <p class="lesson-lead">Style a responsive, readable page with predictable layout.</p>
+  <section class="lesson-brief" aria-labelledby="mission-brief-title">
+    <h2 id="mission-brief-title">Your mission</h2>
+    <p>Turn your portfolio into a polished interface that works on narrow and wide screens. First finish the HTML page, then apply these lessons.</p>
+    <p>Open a topic below, read the guide, then complete its mission. Topics are ordered to build from fundamentals to a finished project.</p>
+  </section>
+  <section class="topic-list" aria-labelledby="topic-list-title">
+    <h2 id="topic-list-title">Topics and missions</h2>
+    <p class="topic-hint">Select a topic to open its guide, example and practice task.</p>
+        <details class="lesson-topic" id="topic-css-1">
+      <summary><span class="topic-number">01</span><span class="topic-name">How CSS rules work</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>How CSS rules work</h3>
+        <p>A CSS rule has a selector and declarations. The browser resolves competing rules using origin, importance, specificity and source order. Prefer simple selectors and avoid fixing every conflict with !important.</p>
+        <h4>Example</h4>
+        <pre><code>/* Select every paragraph */
+p { color: #243247; line-height: 1.6; }
+
+/* Select one reusable class */
+.project-card { padding: 1rem; }</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Create a stylesheet and set a readable base font, text color and line-height. Add a class to each project card and style all cards with one rule.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>What part of a CSS rule chooses the elements to style?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-css-2">
+      <summary><span class="topic-number">02</span><span class="topic-name">Selectors and states</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Selectors and states</h3>
+        <p>Element selectors suit defaults; classes suit reusable components. Attribute selectors can target state and data. Pseudo-classes such as :hover and :focus-visible describe interaction states.</p>
+        <h4>Example</h4>
+        <pre><code>a { color: #1257a6; }
+a:hover { text-decoration-thickness: .15em; }
+a:focus-visible { outline: 3px solid #f0a400; outline-offset: 3px; }
+.card.is-featured { border-color: #1257a6; }</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Style links in their normal, hover and keyboard-focus states. Keep a visible focus outline. Add a featured style to one project card.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>How can a keyboard user see which link currently has focus?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-css-3">
+      <summary><span class="topic-number">03</span><span class="topic-name">Cascade, inheritance and variables</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Cascade, inheritance and variables</h3>
+        <p>Some properties such as color inherit from parents; box-model properties usually do not. CSS custom properties store repeated design values and make themes easier to adjust.</p>
+        <h4>Example</h4>
+        <pre><code>:root { --ink: #17243a; --brand: #1769aa; --space: 1rem; }
+body { color: var(--ink); }
+.button { background: var(--brand); padding: var(--space); }</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Define color and spacing variables in :root. Replace repeated literal values in your page styles with those variables.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>If two equally specific rules set color, what usually decides which one wins?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-css-4">
+      <summary><span class="topic-number">04</span><span class="topic-name">The box model</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>The box model</h3>
+        <p>Each element has content, padding, border and margin. With content-box, declared width applies only to content; border-box includes padding and border, which makes layouts easier to size.</p>
+        <h4>Example</h4>
+        <pre><code>*, *::before, *::after { box-sizing: border-box; }
+.card { width: min(100%, 32rem); padding: 1.25rem; border: 1px solid #ccd5df; margin-block: 1rem; }</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Add a card around each project. Give it padding and a border, and make sure it does not overflow a narrow viewport.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>What changes when box-sizing is border-box?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-css-5">
+      <summary><span class="topic-number">05</span><span class="topic-name">Flexbox and Grid</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Flexbox and Grid</h3>
+        <p>Flexbox arranges items along one main axis. Grid lays items out across rows and columns. Use gap for spacing and let content size naturally when possible.</p>
+        <h4>Example</h4>
+        <pre><code>.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Use flexbox for the navigation or action buttons and Grid for project cards. Resize the browser and watch the columns adapt.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>Which layout tool is a good fit for a one-dimensional row of buttons?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-css-6">
+      <summary><span class="topic-number">06</span><span class="topic-name">Responsive design and accessibility</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Responsive design and accessibility</h3>
+        <p>Start with a layout that fits small screens, then add breakpoints only when the content needs more room. Do not rely on color alone, and respect reduced-motion preferences.</p>
+        <h4>Example</h4>
+        <pre><code>img { max-width: 100%; height: auto; }
+@media (min-width: 48rem) { .layout { grid-template-columns: 1fr 2fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; } }</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Check your page at a phone width and a desktop width. Fix any horizontal scrolling. Add a clear focus state and ensure text has strong contrast.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>Why should you add a breakpoint based on content instead of a specific device name?</p></div>
+      </div>
+    </details>
+  </section>
+  <section class="lesson-finish" aria-labelledby="finish-title">
+    <h2 id="finish-title">Mission debrief</h2>
+    <ul><li>Can you explain the main idea in your own words?</li><li>Did you build and test the mission in a browser or project?</li><li>Can you identify one improvement you would make next?</li></ul>
+    <button type="button" data-done="css">Mark complete</button>
+  </section>
   <p><a class="back-link" href="mission.html">← Back to Mission</a></p>
 </main>
 </body>

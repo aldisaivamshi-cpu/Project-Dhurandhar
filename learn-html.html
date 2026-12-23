@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="HTML tutorial in Project Dhurandhar.">
+<meta name="description" content="HTML mission-based tutorial in Project Dhurandhar.">
 <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M">
 <title>HTML tutorial | Project Dhurandhar</title>
 <link rel="icon" href="images/favicon.png">
 <link rel="stylesheet" href="mission.css">
+<link rel="stylesheet" href="lessons.css">
 <link rel="stylesheet" href="responsive.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -23,14 +24,120 @@
     <a href="mission.html" class="btn nav-cta">Start Mission</a>
   </nav>
 </header>
-<main class="lesson" data-chapter-id="html">
-  <h1>HTML tutorial</h1>
-  <ol>
-    <li><strong>Page structure.</strong> Use doctype, html, head and body.</li>
-    <li><strong>Text and links.</strong> Use headings, p, a and img with alt text.</li>
-    <li><strong>Forms.</strong> Pair every input with a label.</li>
-  </ol>
-  <button type="button" data-done="html">Mark complete</button>
+<main class="lesson lesson-library" data-chapter-id="html">
+  <p class="lesson-eyebrow">PART 1 · HTML</p>
+  <h1>HTML: Learn by building</h1>
+  <p class="lesson-lead">Build a clear, accessible page from content and structure.</p>
+  <section class="lesson-brief" aria-labelledby="mission-brief-title">
+    <h2 id="mission-brief-title">Your mission</h2>
+    <p>Create a small student portfolio page that a browser, search engine and assistive technology can understand.</p>
+    <p>Open a topic below, read the guide, then complete its mission. Topics are ordered to build from fundamentals to a finished project.</p>
+  </section>
+  <section class="topic-list" aria-labelledby="topic-list-title">
+    <h2 id="topic-list-title">Topics and missions</h2>
+    <p class="topic-hint">Select a topic to open its guide, example and practice task.</p>
+        <details class="lesson-topic" id="topic-html-1">
+      <summary><span class="topic-number">01</span><span class="topic-name">Page structure</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Page structure</h3>
+        <p>Every HTML document starts with a doctype and has one html root. The head stores metadata and the body stores visible content. A title names the browser tab; a viewport meta tag helps phones render at their real width.</p>
+        <h4>Example</h4>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;My portfolio&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My portfolio&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Create the starting file for your portfolio. Set the document language, page title and a useful description. Open it in a browser and confirm the title appears in the tab.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>Why do we put visible page content inside body instead of head?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-html-2">
+      <summary><span class="topic-number">02</span><span class="topic-name">Semantic headings and text</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Semantic headings and text</h3>
+        <p>Headings describe the outline of a page. Use one main h1, then h2 for major sections and h3 for subsections. Use paragraphs for prose and lists for grouped items. Semantic elements give meaning; they do not just change appearance.</p>
+        <h4>Example</h4>
+        <pre><code>&lt;header&gt;&lt;h1&gt;Asha — Web Developer&lt;/h1&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;section aria-labelledby=&quot;about-title&quot;&gt;
+    &lt;h2 id=&quot;about-title&quot;&gt;About me&lt;/h2&gt;
+    &lt;p&gt;I build useful, accessible websites.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Add About, Projects and Contact sections. Give each section a heading and put project names in a list. Keep the heading order logical.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>If a heading looks too small, should you skip from h2 to h4? Explain your choice.</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-html-3">
+      <summary><span class="topic-number">03</span><span class="topic-name">Links and images</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Links and images</h3>
+        <p>An anchor navigates to a destination and needs a meaningful href. Images that convey information need concise alt text; decorative images use empty alt text so assistive technology can skip them.</p>
+        <h4>Example</h4>
+        <pre><code>&lt;a href=&quot;#projects&quot;&gt;See my projects&lt;/a&gt;
+&lt;section id=&quot;projects&quot;&gt;&lt;h2&gt;Projects&lt;/h2&gt;&lt;/section&gt;
+&lt;img src=&quot;images/profile.jpg&quot; alt=&quot;Asha presenting a web project&quot;&gt;</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Add one in-page link to Projects and one image with useful alt text. Test the in-page link with a keyboard.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>What should alt text say when an image is only decoration?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-html-4">
+      <summary><span class="topic-number">04</span><span class="topic-name">Navigation and page landmarks</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Navigation and page landmarks</h3>
+        <p>Use header, nav, main and footer to mark the main regions. A nav landmark should have a label if a page has more than one navigation area. Keep navigation labels consistent across pages.</p>
+        <h4>Example</h4>
+        <pre><code>&lt;header&gt;
+  &lt;nav aria-label=&quot;Primary navigation&quot;&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main id=&quot;main-content&quot;&gt;...&lt;/main&gt;</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Create a primary navigation and a footer. Make every link label describe where it goes, then tab through the page and check the focus order.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>Which element should contain the page’s unique main content?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-html-5">
+      <summary><span class="topic-number">05</span><span class="topic-name">Forms and labels</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Forms and labels</h3>
+        <p>A label connects instructions to a form control. Give controls a stable id and matching label for. Use the correct input type, required only when a value is truly necessary, and a submit button with clear text.</p>
+        <h4>Example</h4>
+        <pre><code>&lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;
+&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; required&gt;
+&lt;button type=&quot;submit&quot;&gt;Send message&lt;/button&gt;</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Add a contact form with name, email and message fields. Label every field. Submit an empty required field and observe the browser validation.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>Why is placeholder text not a replacement for a label?</p></div>
+      </div>
+    </details>
+    <details class="lesson-topic" id="topic-html-6">
+      <summary><span class="topic-number">06</span><span class="topic-name">Tables and accessible data</span><span class="topic-action">Open lesson</span></summary>
+      <div class="topic-content">
+        <h3>Tables and accessible data</h3>
+        <p>Use tables for data with row and column relationships, not for page layout. Add a caption and header cells so people can understand what each row and column represents.</p>
+        <h4>Example</h4>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;Project status&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Project&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Portfolio&lt;/th&gt;&lt;td&gt;In progress&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        <div class="topic-mission"><h4>Mission</h4><p>Add a small project-status table with a caption, column headers and at least two rows. Check that each header describes its data.</p></div>
+        <div class="topic-check"><h4>Check your understanding</h4><p>When should you use a list instead of a table?</p></div>
+      </div>
+    </details>
+  </section>
+  <section class="lesson-finish" aria-labelledby="finish-title">
+    <h2 id="finish-title">Mission debrief</h2>
+    <ul><li>Can you explain the main idea in your own words?</li><li>Did you build and test the mission in a browser or project?</li><li>Can you identify one improvement you would make next?</li></ul>
+    <button type="button" data-done="html">Mark complete</button>
+  </section>
   <p><a class="back-link" href="mission.html">← Back to Mission</a></p>
 </main>
 </body>

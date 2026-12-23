@@ -1,0 +1,28 @@
+.lesson-library { max-width: 58rem; }
+.lesson-eyebrow { margin: 0 0 .5rem; color: #55d7e8; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.lesson-library > h1 { margin-bottom: .5rem; }
+.lesson-lead { max-width: 48rem; font-size: 1.12rem; line-height: 1.7; color: #c6d5e6; }
+.lesson-brief, .lesson-finish { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid rgba(118, 184, 214, .28); border-radius: 1rem; background: rgba(10, 27, 45, .72); }
+.lesson-brief h2, .topic-list > h2, .lesson-finish h2 { margin-top: 0; }
+.topic-hint { color: #c6d5e6; }
+.lesson-topic { margin: .75rem 0; overflow: clip; border: 1px solid rgba(118, 184, 214, .28); border-radius: .85rem; background: rgba(10, 27, 45, .7); }
+.lesson-topic[open] { border-color: #55d7e8; }
+.lesson-topic summary { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; cursor: pointer; list-style: none; }
+.lesson-topic summary::-webkit-details-marker { display: none; }
+.lesson-topic summary::after { content: "+"; margin-left: auto; color: #55d7e8; font-size: 1.4rem; font-weight: 700; }
+.lesson-topic[open] summary::after { content: "−"; }
+.topic-number { color: #55d7e8; font: 800 .8rem/1 sans-serif; letter-spacing: .08em; }
+.topic-name { font-weight: 750; }
+.topic-action { margin-left: auto; color: #adc0d4; font-size: .85rem; }
+.lesson-topic[open] .topic-action { display: none; }
+.topic-content { padding: 0 1.1rem 1.2rem; line-height: 1.7; }
+.topic-content h3 { margin: .1rem 0 .6rem; }
+.topic-content h4 { margin: 1.1rem 0 .35rem; color: #72dbea; }
+.topic-content pre { overflow-x: auto; padding: 1rem; border: 1px solid rgba(118, 184, 214, .2); border-radius: .65rem; background: #07121f; color: #d5ecf5; font: .92rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; }
+.topic-content code { font: inherit; }
+.topic-mission, .topic-check { padding: .2rem 1rem .85rem; border-left: 3px solid #55d7e8; background: rgba(85, 215, 232, .06); }
+.topic-check { margin-top: .75rem; border-left-color: #f2b84b; background: rgba(242, 184, 75, .06); }
+.lesson-finish li { margin: .4rem 0; }
+.lesson-finish button { margin-top: .5rem; }
+.lesson-topic summary:focus-visible { outline: 3px solid #f2b84b; outline-offset: -3px; }
+@media (max-width: 40rem) { .lesson-topic summary { gap: .65rem; padding: .9rem; } .topic-action { display: none; } .topic-content { padding-inline: .9rem; } .topic-content pre { font-size: .8rem; } }
