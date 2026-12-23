@@ -26,3 +26,18 @@
 .lesson-finish button { margin-top: .5rem; }
 .lesson-topic summary:focus-visible { outline: 3px solid #f2b84b; outline-offset: -3px; }
 @media (max-width: 40rem) { .lesson-topic summary { gap: .65rem; padding: .9rem; } .topic-action { display: none; } .topic-content { padding-inline: .9rem; } .topic-content pre { font-size: .8rem; } }
+.project-milestone, .lesson-quiz { margin: 1.25rem 0; padding: 1.2rem; border: 1px solid rgba(118, 184, 214, .3); border-radius: .9rem; background: rgba(16, 37, 58, .8); }
+.project-milestone h3, .lesson-quiz h3 { margin: .35rem 0 .6rem; }
+.milestone-label { margin: 0; color: #55d7e8; font-size: .76rem; font-weight: 800; letter-spacing: .1em; }
+.project-submit { display: grid; grid-template-columns: 1fr auto; gap: .65rem; align-items: end; margin-top: 1rem; }
+.project-submit label { grid-column: 1 / -1; font-weight: 700; }
+.project-submit input { min-width: 0; width: 100%; padding: .7rem .8rem; border: 1px solid #73899e; border-radius: .5rem; color: #142235; background: #fff; }
+.project-submit button, .lesson-quiz button { padding: .7rem 1rem; border: 0; border-radius: .5rem; color: #071522; background: #55d7e8; font: inherit; font-weight: 750; cursor: pointer; }
+.submission-status { grid-column: 1 / -1; margin: 0; color: #c6d5e6; font-size: .92rem; }
+.submission-status a { margin-left: .3rem; }
+.lesson-quiz fieldset { margin: .85rem 0; padding: .85rem; border: 1px solid rgba(118, 184, 214, .25); border-radius: .6rem; }
+.lesson-quiz legend { padding-inline: .3rem; font-weight: 750; }
+.quiz-option { display: flex; gap: .55rem; align-items: flex-start; margin: .5rem 0; cursor: pointer; }
+.quiz-option input { margin-top: .32rem; accent-color: #55d7e8; }
+.quiz-result { min-height: 1.5em; margin-bottom: 0; font-weight: 700; }
+@media (max-width: 40rem) { .project-submit { grid-template-columns: 1fr; } .project-submit label, .submission-status { grid-column: auto; } }

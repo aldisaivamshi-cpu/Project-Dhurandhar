@@ -1,127 +1,60 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CSS mission-based tutorial in Project Dhurandhar.">
-<meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M">
-<title>CSS tutorial | Project Dhurandhar</title>
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="mission.css">
-<link rel="stylesheet" href="lessons.css">
-<link rel="stylesheet" href="responsive.css">
-<script type="module" src="app.js"></script>
-</head>
-<body>
-<header>
-  <nav aria-label="Primary navigation">
-    <a href="index.html" class="brand">Project Dhurandhar</a>
-    <a href="index.html">Home</a>
-    <a href="mission.html" aria-current="page">Mission</a>
-    <a href="my_progress.html">My Progress</a>
-    <a href="login.html">Login/signin</a>
-    <a href="signup.html">SignUp/Register</a>
-    <a href="mission.html" class="btn nav-cta">Start Mission</a>
-  </nav>
-</header>
-<main class="lesson lesson-library" data-chapter-id="css">
-  <p class="lesson-eyebrow">PART 1 · CSS</p>
-  <h1>CSS: Learn by building</h1>
-  <p class="lesson-lead">Style a responsive, readable page with predictable layout.</p>
-  <section class="lesson-brief" aria-labelledby="mission-brief-title">
-    <h2 id="mission-brief-title">Your mission</h2>
-    <p>Turn your portfolio into a polished interface that works on narrow and wide screens. First finish the HTML page, then apply these lessons.</p>
-    <p>Open a topic below, read the guide, then complete its mission. Topics are ordered to build from fundamentals to a finished project.</p>
-  </section>
-  <section class="topic-list" aria-labelledby="topic-list-title">
-    <h2 id="topic-list-title">Topics and missions</h2>
-    <p class="topic-hint">Select a topic to open its guide, example and practice task.</p>
-        <details class="lesson-topic" id="topic-css-1">
-      <summary><span class="topic-number">01</span><span class="topic-name">How CSS rules work</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>How CSS rules work</h3>
-        <p>A CSS rule has a selector and declarations. The browser resolves competing rules using origin, importance, specificity and source order. Prefer simple selectors and avoid fixing every conflict with !important.</p>
-        <h4>Example</h4>
-        <pre><code>/* Select every paragraph */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Learn CSS from the beginning through 14 lessons, practice quizzes and projects."><meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M"><title>CSS from beginner to builder | Project Dhurandhar</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="mission.css"><link rel="stylesheet" href="lessons.css"><link rel="stylesheet" href="responsive.css"><script type="module" src="app.js"></script><script type="module" src="lesson-interactions.js"></script></head><body><header><nav aria-label="Primary navigation"><a href="index.html" class="brand">Project Dhurandhar</a><a href="index.html">Home</a><a href="mission.html" aria-current="page">Mission</a><a href="my_progress.html">My Progress</a><a href="login.html">Login/signin</a><a href="signup.html">SignUp/Register</a><a href="mission.html" class="btn nav-cta">Start Mission</a></nav></header><main class="lesson lesson-library" data-chapter-id="css"><p class="lesson-eyebrow">PART 1 · CSS · 14 LESSONS</p><h1>CSS: Learn by building</h1><p class="lesson-lead">Style a responsive, readable page with predictable layout. No previous experience is expected. Learn one idea, try it, then build something small.</p><section class="lesson-brief"><h2>Your mission</h2><p>Turn your portfolio into a polished interface that works on narrow and wide screens. First finish the HTML page, then apply these lessons.</p><p>Open lessons in order. After lessons 4, 8, 11 and 14, build a project, take the quiz and save your GitHub link.</p></section><section class="topic-list"><h2>Lessons, projects and quizzes</h2><details class="lesson-topic" id="topic-css-1"><summary><span class="topic-number">01</span><span class="topic-name">How CSS rules work</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>How CSS rules work</h3><p>A CSS rule has a selector and declarations. The browser resolves competing rules using origin, importance, specificity and source order. Prefer simple selectors and avoid fixing every conflict with !important.</p><h4>Example</h4><pre><code>/* Select every paragraph */
 p { color: #243247; line-height: 1.6; }
 
 /* Select one reusable class */
-.project-card { padding: 1rem; }</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Create a stylesheet and set a readable base font, text color and line-height. Add a class to each project card and style all cards with one rule.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>What part of a CSS rule chooses the elements to style?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-css-2">
-      <summary><span class="topic-number">02</span><span class="topic-name">Selectors and states</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Selectors and states</h3>
-        <p>Element selectors suit defaults; classes suit reusable components. Attribute selectors can target state and data. Pseudo-classes such as :hover and :focus-visible describe interaction states.</p>
-        <h4>Example</h4>
-        <pre><code>a { color: #1257a6; }
+.project-card { padding: 1rem; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Create a stylesheet and set a readable base font, text color and line-height. Add a class to each project card and style all cards with one rule.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What part of a CSS rule chooses the elements to style?</p></div></div></details><details class="lesson-topic" id="topic-css-2"><summary><span class="topic-number">02</span><span class="topic-name">Selectors and states</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Selectors and states</h3><p>Element selectors suit defaults; classes suit reusable components. Attribute selectors can target state and data. Pseudo-classes such as :hover and :focus-visible describe interaction states.</p><h4>Example</h4><pre><code>a { color: #1257a6; }
 a:hover { text-decoration-thickness: .15em; }
 a:focus-visible { outline: 3px solid #f0a400; outline-offset: 3px; }
-.card.is-featured { border-color: #1257a6; }</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Style links in their normal, hover and keyboard-focus states. Keep a visible focus outline. Add a featured style to one project card.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>How can a keyboard user see which link currently has focus?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-css-3">
-      <summary><span class="topic-number">03</span><span class="topic-name">Cascade, inheritance and variables</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Cascade, inheritance and variables</h3>
-        <p>Some properties such as color inherit from parents; box-model properties usually do not. CSS custom properties store repeated design values and make themes easier to adjust.</p>
-        <h4>Example</h4>
-        <pre><code>:root { --ink: #17243a; --brand: #1769aa; --space: 1rem; }
+.card.is-featured { border-color: #1257a6; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Style links in their normal, hover and keyboard-focus states. Keep a visible focus outline. Add a featured style to one project card.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>How can a keyboard user see which link currently has focus?</p></div></div></details><details class="lesson-topic" id="topic-css-3"><summary><span class="topic-number">03</span><span class="topic-name">Cascade, inheritance and variables</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Cascade, inheritance and variables</h3><p>Some properties such as color inherit from parents; box-model properties usually do not. CSS custom properties store repeated design values and make themes easier to adjust.</p><h4>Example</h4><pre><code>:root { --ink: #17243a; --brand: #1769aa; --space: 1rem; }
 body { color: var(--ink); }
-.button { background: var(--brand); padding: var(--space); }</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Define color and spacing variables in :root. Replace repeated literal values in your page styles with those variables.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>If two equally specific rules set color, what usually decides which one wins?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-css-4">
-      <summary><span class="topic-number">04</span><span class="topic-name">The box model</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>The box model</h3>
-        <p>Each element has content, padding, border and margin. With content-box, declared width applies only to content; border-box includes padding and border, which makes layouts easier to size.</p>
-        <h4>Example</h4>
-        <pre><code>*, *::before, *::after { box-sizing: border-box; }
-.card { width: min(100%, 32rem); padding: 1.25rem; border: 1px solid #ccd5df; margin-block: 1rem; }</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Add a card around each project. Give it padding and a border, and make sure it does not overflow a narrow viewport.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>What changes when box-sizing is border-box?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-css-5">
-      <summary><span class="topic-number">05</span><span class="topic-name">Flexbox and Grid</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Flexbox and Grid</h3>
-        <p>Flexbox arranges items along one main axis. Grid lays items out across rows and columns. Use gap for spacing and let content size naturally when possible.</p>
-        <h4>Example</h4>
-        <pre><code>.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Use flexbox for the navigation or action buttons and Grid for project cards. Resize the browser and watch the columns adapt.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>Which layout tool is a good fit for a one-dimensional row of buttons?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-css-6">
-      <summary><span class="topic-number">06</span><span class="topic-name">Responsive design and accessibility</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Responsive design and accessibility</h3>
-        <p>Start with a layout that fits small screens, then add breakpoints only when the content needs more room. Do not rely on color alone, and respect reduced-motion preferences.</p>
-        <h4>Example</h4>
-        <pre><code>img { max-width: 100%; height: auto; }
+.button { background: var(--brand); padding: var(--space); }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Define color and spacing variables in :root. Replace repeated literal values in your page styles with those variables.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>If two equally specific rules set color, what usually decides which one wins?</p></div></div></details><details class="lesson-topic" id="topic-css-4"><summary><span class="topic-number">04</span><span class="topic-name">The box model</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>The box model</h3><p>Each element has content, padding, border and margin. With content-box, declared width applies only to content; border-box includes padding and border, which makes layouts easier to size.</p><h4>Example</h4><pre><code>*, *::before, *::after { box-sizing: border-box; }
+.card { width: min(100%, 32rem); padding: 1.25rem; border: 1px solid #ccd5df; margin-block: 1rem; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Add a card around each project. Give it padding and a border, and make sure it does not overflow a narrow viewport.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What changes when box-sizing is border-box?</p></div></div></details><section class="project-milestone" aria-labelledby="project-css-4">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 4</p><h3 id="project-css-4">Project 1 · Profile page skin</h3><p>Style the HTML profile with typography, color, spacing, responsive cards and visible focus states.</p>
+  <form class="project-submit" data-project-submit data-project-id="css-4">
+   <label for="repo-css-4">Your public GitHub repository URL</label>
+   <input id="repo-css-4" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,1,1" data-quiz-id="css-4">
+  <h3>Quick quiz · Lessons 1–4</h3><p>Choose one answer for each question.</p><fieldset><legend>1. What does border-box include in the declared width?</legend><label class="quiz-option"><input type="radio" name="css-4-q1" value="0" required> Content only</label><label class="quiz-option"><input type="radio" name="css-4-q1" value="1" required> Content and padding and border</label><label class="quiz-option"><input type="radio" name="css-4-q1" value="2" required> Margin too</label></fieldset><fieldset><legend>2. Which layout is best suited to a row of buttons?</legend><label class="quiz-option"><input type="radio" name="css-4-q2" value="0" required> Flexbox</label><label class="quiz-option"><input type="radio" name="css-4-q2" value="1" required> Float</label><label class="quiz-option"><input type="radio" name="css-4-q2" value="2" required> Position absolute</label></fieldset><fieldset><legend>3. What helps keyboard users see the active control?</legend><label class="quiz-option"><input type="radio" name="css-4-q3" value="0" required> Hover state</label><label class="quiz-option"><input type="radio" name="css-4-q3" value="1" required> Focus-visible outline</label><label class="quiz-option"><input type="radio" name="css-4-q3" value="2" required> Box shadow only on click</label></fieldset><fieldset><legend>4. What should guide a responsive breakpoint?</legend><label class="quiz-option"><input type="radio" name="css-4-q4" value="0" required> A named device</label><label class="quiz-option"><input type="radio" name="css-4-q4" value="1" required> When the content needs a different layout</label><label class="quiz-option"><input type="radio" name="css-4-q4" value="2" required> A fixed rule for all sites</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form><details class="lesson-topic" id="topic-css-5"><summary><span class="topic-number">05</span><span class="topic-name">Flexbox and Grid</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Flexbox and Grid</h3><p>Flexbox arranges items along one main axis. Grid lays items out across rows and columns. Use gap for spacing and let content size naturally when possible.</p><h4>Example</h4><pre><code>.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Use flexbox for the navigation or action buttons and Grid for project cards. Resize the browser and watch the columns adapt.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Which layout tool is a good fit for a one-dimensional row of buttons?</p></div></div></details><details class="lesson-topic" id="topic-css-6"><summary><span class="topic-number">06</span><span class="topic-name">Responsive design and accessibility</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Responsive design and accessibility</h3><p>Start with a layout that fits small screens, then add breakpoints only when the content needs more room. Do not rely on color alone, and respect reduced-motion preferences.</p><h4>Example</h4><pre><code>img { max-width: 100%; height: auto; }
 @media (min-width: 48rem) { .layout { grid-template-columns: 1fr 2fr; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; } }</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Check your page at a phone width and a desktop width. Fix any horizontal scrolling. Add a clear focus state and ensure text has strong contrast.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>Why should you add a breakpoint based on content instead of a specific device name?</p></div>
-      </div>
-    </details>
-  </section>
-  <section class="lesson-finish" aria-labelledby="finish-title">
-    <h2 id="finish-title">Mission debrief</h2>
-    <ul><li>Can you explain the main idea in your own words?</li><li>Did you build and test the mission in a browser or project?</li><li>Can you identify one improvement you would make next?</li></ul>
-    <button type="button" data-done="css">Mark complete</button>
-  </section>
-  <p><a class="back-link" href="mission.html">← Back to Mission</a></p>
-</main>
-</body>
-</html>
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; } }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Check your page at a phone width and a desktop width. Fix any horizontal scrolling. Add a clear focus state and ensure text has strong contrast.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why should you add a breakpoint based on content instead of a specific device name?</p></div></div></details><details class="lesson-topic" id="topic-css-7"><summary><span class="topic-number">07</span><span class="topic-name">Color and readable type</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Color and readable type</h3><p>Use a small, consistent color palette and readable font sizes. Relative units such as rem scale with user preferences. Contrast must make text and controls easy to distinguish.</p><h4>Example</h4><pre><code>body { font-family: system-ui, sans-serif; font-size: 1rem; line-height: 1.6; }
+:root { --ink: #17243a; --surface: #fff; --accent: #1769aa; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Choose text, background and accent colors for the portfolio. Check small text and buttons for contrast, and keep body copy comfortably readable.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why is rem often a better choice than a fixed tiny pixel size?</p></div></div></details><details class="lesson-topic" id="topic-css-8"><summary><span class="topic-number">08</span><span class="topic-name">Spacing and visual rhythm</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Spacing and visual rhythm</h3><p>A spacing scale keeps sections consistent. Use padding for space inside a component and margin or gap for space between components. Avoid adding empty elements just to create space.</p><h4>Example</h4><pre><code>:root { --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; }
+section { margin-block: var(--space-3); }
+.card { padding: var(--space-2); }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Define a three-step spacing scale and apply it to headings, cards and sections. Remove any repeated empty spacer elements.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>When should you use gap instead of margin between grid items?</p></div></div></details><section class="project-milestone" aria-labelledby="project-css-8">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 8</p><h3 id="project-css-8">Project 2 · Responsive project gallery</h3><p>Build a flexible gallery that adapts from phone to desktop, with image crops, Grid, Flexbox and no horizontal overflow.</p>
+  <form class="project-submit" data-project-submit data-project-id="css-8">
+   <label for="repo-css-8">Your public GitHub repository URL</label>
+   <input id="repo-css-8" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,1,1" data-quiz-id="css-8">
+  <h3>Quick quiz · Lessons 5–8</h3><p>Choose one answer for each question.</p><fieldset><legend>1. What does border-box include in the declared width?</legend><label class="quiz-option"><input type="radio" name="css-8-q1" value="0" required> Content only</label><label class="quiz-option"><input type="radio" name="css-8-q1" value="1" required> Content and padding and border</label><label class="quiz-option"><input type="radio" name="css-8-q1" value="2" required> Margin too</label></fieldset><fieldset><legend>2. Which layout is best suited to a row of buttons?</legend><label class="quiz-option"><input type="radio" name="css-8-q2" value="0" required> Flexbox</label><label class="quiz-option"><input type="radio" name="css-8-q2" value="1" required> Float</label><label class="quiz-option"><input type="radio" name="css-8-q2" value="2" required> Position absolute</label></fieldset><fieldset><legend>3. What helps keyboard users see the active control?</legend><label class="quiz-option"><input type="radio" name="css-8-q3" value="0" required> Hover state</label><label class="quiz-option"><input type="radio" name="css-8-q3" value="1" required> Focus-visible outline</label><label class="quiz-option"><input type="radio" name="css-8-q3" value="2" required> Box shadow only on click</label></fieldset><fieldset><legend>4. What should guide a responsive breakpoint?</legend><label class="quiz-option"><input type="radio" name="css-8-q4" value="0" required> A named device</label><label class="quiz-option"><input type="radio" name="css-8-q4" value="1" required> When the content needs a different layout</label><label class="quiz-option"><input type="radio" name="css-8-q4" value="2" required> A fixed rule for all sites</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form><details class="lesson-topic" id="topic-css-9"><summary><span class="topic-number">09</span><span class="topic-name">Reusable buttons and cards</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Reusable buttons and cards</h3><p>A component class groups style for a reusable UI pattern. Keep base, hover and focus states consistent. Do not remove the browser focus indicator without replacing it.</p><h4>Example</h4><pre><code>&lt;a class=&quot;button&quot; href=&quot;#projects&quot;&gt;View projects&lt;/a&gt;
+.button { display: inline-block; padding: .7rem 1rem; border-radius: .6rem; background: var(--accent); color: white; }
+.button:focus-visible { outline: 3px solid #f2b84b; outline-offset: 3px; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Style a reusable project card and action link. Test the link with keyboard focus and make its hover and focus states clearly visible.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why should hover not be the only visual interaction state?</p></div></div></details><details class="lesson-topic" id="topic-css-10"><summary><span class="topic-number">10</span><span class="topic-name">Positioning and stacking</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Positioning and stacking</h3><p>Normal flow is the simplest and most robust layout. Use relative, absolute, fixed or sticky positioning only when the design needs an element positioned relative to a containing block or viewport.</p><h4>Example</h4><pre><code>.card { position: relative; }
+.card-badge { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Place a “New” badge in one card corner without moving the card out of document flow. Check overlap at small widths.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What does an absolutely positioned element use as its containing block?</p></div></div></details><details class="lesson-topic" id="topic-css-11"><summary><span class="topic-number">11</span><span class="topic-name">Responsive images and media</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Responsive images and media</h3><p>Images should scale without distortion. Use width constraints and object-fit for cropped thumbnails. For different image sources at different sizes, HTML picture/srcset can choose an appropriate asset.</p><h4>Example</h4><pre><code>img { max-width: 100%; height: auto; }
+.thumbnail { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Give project screenshots a consistent aspect ratio, preserve their useful crop and ensure they never stretch beyond their card.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why should an image usually have height auto when its width is constrained?</p></div></div></details><section class="project-milestone" aria-labelledby="project-css-11">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 11</p><h3 id="project-css-11">Project 3 · Contact form and theme</h3><p>Apply shared design tokens and style form, focus, invalid and success states with accessible contrast.</p>
+  <form class="project-submit" data-project-submit data-project-id="css-11">
+   <label for="repo-css-11">Your public GitHub repository URL</label>
+   <input id="repo-css-11" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,1,1" data-quiz-id="css-11">
+  <h3>Quick quiz · Lessons 8–11</h3><p>Choose one answer for each question.</p><fieldset><legend>1. What does border-box include in the declared width?</legend><label class="quiz-option"><input type="radio" name="css-11-q1" value="0" required> Content only</label><label class="quiz-option"><input type="radio" name="css-11-q1" value="1" required> Content and padding and border</label><label class="quiz-option"><input type="radio" name="css-11-q1" value="2" required> Margin too</label></fieldset><fieldset><legend>2. Which layout is best suited to a row of buttons?</legend><label class="quiz-option"><input type="radio" name="css-11-q2" value="0" required> Flexbox</label><label class="quiz-option"><input type="radio" name="css-11-q2" value="1" required> Float</label><label class="quiz-option"><input type="radio" name="css-11-q2" value="2" required> Position absolute</label></fieldset><fieldset><legend>3. What helps keyboard users see the active control?</legend><label class="quiz-option"><input type="radio" name="css-11-q3" value="0" required> Hover state</label><label class="quiz-option"><input type="radio" name="css-11-q3" value="1" required> Focus-visible outline</label><label class="quiz-option"><input type="radio" name="css-11-q3" value="2" required> Box shadow only on click</label></fieldset><fieldset><legend>4. What should guide a responsive breakpoint?</legend><label class="quiz-option"><input type="radio" name="css-11-q4" value="0" required> A named device</label><label class="quiz-option"><input type="radio" name="css-11-q4" value="1" required> When the content needs a different layout</label><label class="quiz-option"><input type="radio" name="css-11-q4" value="2" required> A fixed rule for all sites</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form><details class="lesson-topic" id="topic-css-12"><summary><span class="topic-number">12</span><span class="topic-name">Responsive navigation and page layout</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Responsive navigation and page layout</h3><p>Design from small screens upward. Use flexible widths and content-driven breakpoints. A layout should not require horizontal scrolling at common viewport sizes.</p><h4>Example</h4><pre><code>.page { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+@media (min-width: 48rem) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Make navigation wrap or collapse cleanly and give the project grid one column on phones and two on wider screens. Test at 320px and 900px.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What should guide the point where a breakpoint is added?</p></div></div></details><details class="lesson-topic" id="topic-css-13"><summary><span class="topic-number">13</span><span class="topic-name">Transitions and motion</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Transitions and motion</h3><p>Transitions can help users notice a state change, but they should be brief and optional. Avoid motion that is required to understand the content. Respect prefers-reduced-motion.</p><h4>Example</h4><pre><code>.card { transition: transform 160ms ease, box-shadow 160ms ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Add a subtle card hover transition, then verify that focus is still clear and reduced-motion preferences are respected.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>How can you avoid making animation a barrier?</p></div></div></details><details class="lesson-topic" id="topic-css-14"><summary><span class="topic-number">14</span><span class="topic-name">CSS debugging with DevTools</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>CSS debugging with DevTools</h3><p>When a style does not appear, inspect the element, computed styles and box model. Check selector matching, cascade, invalid values and whether the stylesheet loaded. Fix the cause rather than piling on overrides.</p><h4>Example</h4><pre><code>/* If this selector loses, inspect the competing rules */
+.project-card { border: 1px solid var(--line); }</code></pre><div class="topic-mission"><h4>Mission</h4><p>Intentionally change one CSS value to an invalid value, find the issue in browser DevTools, and repair it. Record which rule controls the final value.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Where can you see which CSS declaration wins for a property?</p></div></div></details><section class="project-milestone" aria-labelledby="project-css-14">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 14</p><h3 id="project-css-14">Capstone · Complete portfolio theme</h3><p>Apply one consistent, responsive visual system to the full HTML portfolio. Record the design tokens and add screenshots.</p>
+  <form class="project-submit" data-project-submit data-project-id="css-14">
+   <label for="repo-css-14">Your public GitHub repository URL</label>
+   <input id="repo-css-14" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,1,1" data-quiz-id="css-14">
+  <h3>Quick quiz · Lessons 11–14</h3><p>Choose one answer for each question.</p><fieldset><legend>1. What does border-box include in the declared width?</legend><label class="quiz-option"><input type="radio" name="css-14-q1" value="0" required> Content only</label><label class="quiz-option"><input type="radio" name="css-14-q1" value="1" required> Content and padding and border</label><label class="quiz-option"><input type="radio" name="css-14-q1" value="2" required> Margin too</label></fieldset><fieldset><legend>2. Which layout is best suited to a row of buttons?</legend><label class="quiz-option"><input type="radio" name="css-14-q2" value="0" required> Flexbox</label><label class="quiz-option"><input type="radio" name="css-14-q2" value="1" required> Float</label><label class="quiz-option"><input type="radio" name="css-14-q2" value="2" required> Position absolute</label></fieldset><fieldset><legend>3. What helps keyboard users see the active control?</legend><label class="quiz-option"><input type="radio" name="css-14-q3" value="0" required> Hover state</label><label class="quiz-option"><input type="radio" name="css-14-q3" value="1" required> Focus-visible outline</label><label class="quiz-option"><input type="radio" name="css-14-q3" value="2" required> Box shadow only on click</label></fieldset><fieldset><legend>4. What should guide a responsive breakpoint?</legend><label class="quiz-option"><input type="radio" name="css-14-q4" value="0" required> A named device</label><label class="quiz-option"><input type="radio" name="css-14-q4" value="1" required> When the content needs a different layout</label><label class="quiz-option"><input type="radio" name="css-14-q4" value="2" required> A fixed rule for all sites</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form></section><section class="lesson-finish"><h2>Mission debrief</h2><ul><li>Can you explain the idea without copying the example?</li><li>Did you build and test the project?</li><li>Did you save your project to GitHub and add its link above?</li></ul><button type="button" data-done="css">Mark complete</button></section><p><a class="back-link" href="mission.html">← Back to Mission</a></p></main></body></html>

@@ -60,6 +60,7 @@ document.addEventListener('click', (e) => {
 });
 
 document.addEventListener('submit', (e) => {
+  if (!e.target.matches('.login-form, .signup-form')) return;
   e.preventDefault();
   const { password, confirm_password: again } = e.target.elements;
   showToast(

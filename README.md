@@ -1,21 +1,31 @@
 # Project Dhurandhar
-A mission-based website that helps students learn full-stack skills for internships.
 
-## Pages
-- `index.html`: home
-- `mission.html`: choose a language
-- `learn-*.html`: one tutorial per language (9)
-- `my_progress.html`: completion tracking
+A mission-based learning website that helps beginners build full-stack foundations for internships.
+
+## Frontend learning path
+
+Part 1 is designed for learners who are new to web development:
+
+- `learn-html.html`: 14 lessons on document structure, content, links, forms and accessibility.
+- `learn-css.html`: 14 lessons on selectors, the box model, layout, responsive design and visual systems.
+- `learn-javascript.html`: 14 lessons on programming basics, DOM behavior, state, storage and async code.
+- `learn-react.html`: 14 lessons on components, props, state, forms, effects and application design.
+
+Each track includes project milestones and quizzes after lessons 4, 8, 11 and 14. Learners can save a public GitHub repository URL for each project. Links and quiz results are currently stored in the browser on that device; account-based and cross-device storage will need a backend.
+
+## Other pages
+
+- `index.html`: home page
+- `mission.html`: choose a learning track
+- `my_progress.html`: chapter completion
 - `login.html`, `signup.html`: demo forms only
+- `images/`: site images and icons
+- `js/`: curriculum, progress, storage and interface modules
 
-## Code
-Plain HTML, CSS and JavaScript (`app.js`). No build step.
+## Run locally
 
-## Run
-`python3 -m http.server`, then open http://localhost:8000
+From this folder, run `python3 -m http.server` and open `http://localhost:8000`.
 
-## Add a lesson
-Add an `<li>` to the list in the matching `learn-*.html`.
+## Current limits
 
-## Limits
-Progress is stored in the browser. Login, signup and social sign-in need a backend.
+Chapter progress, quiz feedback and project links are browser-local. Login and signup do not create accounts. A learner needs their own GitHub account to upload project code; the project form here saves a repository link only.

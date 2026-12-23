@@ -1,121 +1,31 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="JavaScript mission-based tutorial in Project Dhurandhar.">
-<meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M">
-<title>JavaScript tutorial | Project Dhurandhar</title>
-<link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="mission.css">
-<link rel="stylesheet" href="lessons.css">
-<link rel="stylesheet" href="responsive.css">
-<script type="module" src="app.js"></script>
-</head>
-<body>
-<header>
-  <nav aria-label="Primary navigation">
-    <a href="index.html" class="brand">Project Dhurandhar</a>
-    <a href="index.html">Home</a>
-    <a href="mission.html" aria-current="page">Mission</a>
-    <a href="my_progress.html">My Progress</a>
-    <a href="login.html">Login/signin</a>
-    <a href="signup.html">SignUp/Register</a>
-    <a href="mission.html" class="btn nav-cta">Start Mission</a>
-  </nav>
-</header>
-<main class="lesson lesson-library" data-chapter-id="javascript">
-  <p class="lesson-eyebrow">PART 1 · JavaScript</p>
-  <h1>JavaScript: Learn by building</h1>
-  <p class="lesson-lead">Add behavior to web pages with clear data flow and safe DOM updates.</p>
-  <section class="lesson-brief" aria-labelledby="mission-brief-title">
-    <h2 id="mission-brief-title">Your mission</h2>
-    <p>Build an interactive project filter and a small task list without a framework.</p>
-    <p>Open a topic below, read the guide, then complete its mission. Topics are ordered to build from fundamentals to a finished project.</p>
-  </section>
-  <section class="topic-list" aria-labelledby="topic-list-title">
-    <h2 id="topic-list-title">Topics and missions</h2>
-    <p class="topic-hint">Select a topic to open its guide, example and practice task.</p>
-        <details class="lesson-topic" id="topic-javascript-1">
-      <summary><span class="topic-number">01</span><span class="topic-name">Values, variables and types</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Values, variables and types</h3>
-        <p>Use const when a binding will not be reassigned and let when it will. JavaScript values include strings, numbers, booleans, null, undefined, arrays and objects. Use === to avoid surprising type conversion.</p>
-        <h4>Example</h4>
-        <pre><code>const learner = { name: &quot;Asha&quot;, active: true };
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Learn JavaScript from the beginning through 14 lessons, practice quizzes and projects."><meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M"><title>JavaScript from beginner to builder | Project Dhurandhar</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="mission.css"><link rel="stylesheet" href="lessons.css"><link rel="stylesheet" href="responsive.css"><script type="module" src="app.js"></script><script type="module" src="lesson-interactions.js"></script></head><body><header><nav aria-label="Primary navigation"><a href="index.html" class="brand">Project Dhurandhar</a><a href="index.html">Home</a><a href="mission.html" aria-current="page">Mission</a><a href="my_progress.html">My Progress</a><a href="login.html">Login/signin</a><a href="signup.html">SignUp/Register</a><a href="mission.html" class="btn nav-cta">Start Mission</a></nav></header><main class="lesson lesson-library" data-chapter-id="javascript"><p class="lesson-eyebrow">PART 1 · JavaScript · 14 LESSONS</p><h1>JavaScript: Learn by building</h1><p class="lesson-lead">Add behavior to web pages with clear data flow and safe DOM updates. No previous experience is expected. Learn one idea, try it, then build something small.</p><section class="lesson-brief"><h2>Your mission</h2><p>Build an interactive project filter and a small task list without a framework.</p><p>Open lessons in order. After lessons 4, 8, 11 and 14, build a project, take the quiz and save your GitHub link.</p></section><section class="topic-list"><h2>Lessons, projects and quizzes</h2><details class="lesson-topic" id="topic-javascript-1"><summary><span class="topic-number">01</span><span class="topic-name">Values, variables and types</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Values, variables and types</h3><p>Use const when a binding will not be reassigned and let when it will. JavaScript values include strings, numbers, booleans, null, undefined, arrays and objects. Use === to avoid surprising type conversion.</p><h4>Example</h4><pre><code>const learner = { name: &quot;Asha&quot;, active: true };
 let completed = 0;
 completed += 1;
-const message = `${learner.name} completed ${completed} mission.`;</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Create an object describing one project and an array containing three projects. Log one project title and the array length.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>When should a variable use let instead of const?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-javascript-2">
-      <summary><span class="topic-number">02</span><span class="topic-name">Conditions and loops</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Conditions and loops</h3>
-        <p>Use if/else when a decision has a few clear paths. Loop over collections with for...of, or use array methods when transforming or filtering data. Keep each branch easy to read.</p>
-        <h4>Example</h4>
-        <pre><code>const scores = [82, 56, 91];
+const message = `${learner.name} completed ${completed} mission.`;</code></pre><div class="topic-mission"><h4>Mission</h4><p>Create an object describing one project and an array containing three projects. Log one project title and the array length.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>When should a variable use let instead of const?</p></div></div></details><details class="lesson-topic" id="topic-javascript-2"><summary><span class="topic-number">02</span><span class="topic-name">Conditions and loops</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Conditions and loops</h3><p>Use if/else when a decision has a few clear paths. Loop over collections with for...of, or use array methods when transforming or filtering data. Keep each branch easy to read.</p><h4>Example</h4><pre><code>const scores = [82, 56, 91];
 const passed = scores.filter((score) =&gt; score &gt;= 60);
 for (const score of passed) {
   console.log(`Passed: ${score}`);
-}</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Filter a list of projects to show only those with status "complete". Add one conditional message for an empty result.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>Which array method creates a new array containing only matching items?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-javascript-3">
-      <summary><span class="topic-number">03</span><span class="topic-name">Functions and scope</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Functions and scope</h3>
-        <p>Functions package reusable behavior. Parameters are inputs; return values are outputs. Keep functions focused and avoid changing unrelated global state. Arrow functions are useful callbacks, while declarations work well for named operations.</p>
-        <h4>Example</h4>
-        <pre><code>function formatProject(project) {
+}</code></pre><div class="topic-mission"><h4>Mission</h4><p>Filter a list of projects to show only those with status &quot;complete&quot;. Add one conditional message for an empty result.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Which array method creates a new array containing only matching items?</p></div></div></details><details class="lesson-topic" id="topic-javascript-3"><summary><span class="topic-number">03</span><span class="topic-name">Functions and scope</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Functions and scope</h3><p>Functions package reusable behavior. Parameters are inputs; return values are outputs. Keep functions focused and avoid changing unrelated global state. Arrow functions are useful callbacks, while declarations work well for named operations.</p><h4>Example</h4><pre><code>function formatProject(project) {
   return `${project.title} — ${project.status}`;
 }
-const label = formatProject({ title: &quot;Portfolio&quot;, status: &quot;building&quot; });</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Write a function that accepts a project and returns a display label. Call it with two different objects and check the results.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>Why is returning a value often easier to test than printing from inside a function?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-javascript-4">
-      <summary><span class="topic-number">04</span><span class="topic-name">Arrays, objects and data updates</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Arrays, objects and data updates</h3>
-        <p>Arrays hold ordered items; objects hold named properties. map transforms each item, filter selects items, and reduce combines them. Prefer creating updated arrays instead of mutating data unexpectedly.</p>
-        <h4>Example</h4>
-        <pre><code>const projects = [{ title: &quot;Site&quot;, done: true }, { title: &quot;App&quot;, done: false }];
+const label = formatProject({ title: &quot;Portfolio&quot;, status: &quot;building&quot; });</code></pre><div class="topic-mission"><h4>Mission</h4><p>Write a function that accepts a project and returns a display label. Call it with two different objects and check the results.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why is returning a value often easier to test than printing from inside a function?</p></div></div></details><details class="lesson-topic" id="topic-javascript-4"><summary><span class="topic-number">04</span><span class="topic-name">Arrays, objects and data updates</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Arrays, objects and data updates</h3><p>Arrays hold ordered items; objects hold named properties. map transforms each item, filter selects items, and reduce combines them. Prefer creating updated arrays instead of mutating data unexpectedly.</p><h4>Example</h4><pre><code>const projects = [{ title: &quot;Site&quot;, done: true }, { title: &quot;App&quot;, done: false }];
 const titles = projects.map((project) =&gt; project.title);
-const finished = projects.filter((project) =&gt; project.done);</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Build a three-item task array. Render a list of titles, then compute how many tasks are complete.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>What is the difference between map and filter?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-javascript-5">
-      <summary><span class="topic-number">05</span><span class="topic-name">DOM and events</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>DOM and events</h3>
-        <p>The DOM represents the document as nodes. Query a specific element, then attach an event listener. Use textContent for plain text. Avoid building HTML from untrusted strings because that can create injection vulnerabilities.</p>
-        <h4>Example</h4>
-        <pre><code>const button = document.querySelector(&quot;#add-task&quot;);
+const finished = projects.filter((project) =&gt; project.done);</code></pre><div class="topic-mission"><h4>Mission</h4><p>Build a three-item task array. Render a list of titles, then compute how many tasks are complete.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What is the difference between map and filter?</p></div></div></details><section class="project-milestone" aria-labelledby="project-javascript-4">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 4</p><h3 id="project-javascript-4">Project 1 · Interactive portfolio</h3><p>Add one useful interaction to the HTML and CSS portfolio, such as show-more projects or a filter. Keep it keyboard operable.</p>
+  <form class="project-submit" data-project-submit data-project-id="javascript-4">
+   <label for="repo-javascript-4">Your public GitHub repository URL</label>
+   <input id="repo-javascript-4" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,0,0" data-quiz-id="javascript-4">
+  <h3>Quick quiz · Lessons 1–4</h3><p>Choose one answer for each question.</p><fieldset><legend>1. Which method selects only matching array items?</legend><label class="quiz-option"><input type="radio" name="javascript-4-q1" value="0" required> map</label><label class="quiz-option"><input type="radio" name="javascript-4-q1" value="1" required> filter</label><label class="quiz-option"><input type="radio" name="javascript-4-q1" value="2" required> reduce</label></fieldset><fieldset><legend>2. What is safer for showing user text in the DOM?</legend><label class="quiz-option"><input type="radio" name="javascript-4-q2" value="0" required> textContent</label><label class="quiz-option"><input type="radio" name="javascript-4-q2" value="1" required> Raw innerHTML</label><label class="quiz-option"><input type="radio" name="javascript-4-q2" value="2" required> document.write</label></fieldset><fieldset><legend>3. What does fetch return?</legend><label class="quiz-option"><input type="radio" name="javascript-4-q3" value="0" required> A promise</label><label class="quiz-option"><input type="radio" name="javascript-4-q3" value="1" required> A number</label><label class="quiz-option"><input type="radio" name="javascript-4-q3" value="2" required> An HTML element</label></fieldset><fieldset><legend>4. Why derive a completed count from the task list?</legend><label class="quiz-option"><input type="radio" name="javascript-4-q4" value="0" required> It avoids duplicate state getting out of sync</label><label class="quiz-option"><input type="radio" name="javascript-4-q4" value="1" required> It makes the app use less HTML</label><label class="quiz-option"><input type="radio" name="javascript-4-q4" value="2" required> It prevents all errors</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form><details class="lesson-topic" id="topic-javascript-5"><summary><span class="topic-number">05</span><span class="topic-name">DOM and events</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>DOM and events</h3><p>The DOM represents the document as nodes. Query a specific element, then attach an event listener. Use textContent for plain text. Avoid building HTML from untrusted strings because that can create injection vulnerabilities.</p><h4>Example</h4><pre><code>const button = document.querySelector(&quot;#add-task&quot;);
 const list = document.querySelector(&quot;#tasks&quot;);
 button.addEventListener(&quot;click&quot;, () =&gt; {
   const item = document.createElement(&quot;li&quot;);
   item.textContent = &quot;New task&quot;;
   list.append(item);
-});</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Add a button that appends a task to a list. Make sure the button type is button so it does not submit a surrounding form.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>Why is textContent safer than putting user input into innerHTML?</p></div>
-      </div>
-    </details>
-    <details class="lesson-topic" id="topic-javascript-6">
-      <summary><span class="topic-number">06</span><span class="topic-name">Modules, errors and async work</span><span class="topic-action">Open lesson</span></summary>
-      <div class="topic-content">
-        <h3>Modules, errors and async work</h3>
-        <p>ES modules keep code in named files and share values with import/export. Handle expected failures near the operation that can fail. Promises and async/await let code wait for network or storage operations without freezing the page.</p>
-        <h4>Example</h4>
-        <pre><code>async function loadProjects() {
+});</code></pre><div class="topic-mission"><h4>Mission</h4><p>Add a button that appends a task to a list. Make sure the button type is button so it does not submit a surrounding form.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why is textContent safer than putting user input into innerHTML?</p></div></div></details><details class="lesson-topic" id="topic-javascript-6"><summary><span class="topic-number">06</span><span class="topic-name">Modules, errors and async work</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Modules, errors and async work</h3><p>ES modules keep code in named files and share values with import/export. Handle expected failures near the operation that can fail. Promises and async/await let code wait for network or storage operations without freezing the page.</p><h4>Example</h4><pre><code>async function loadProjects() {
   try {
     const response = await fetch(&quot;projects.json&quot;);
     if (!response.ok) throw new Error(&quot;Could not load projects&quot;);
@@ -124,18 +34,59 @@ button.addEventListener(&quot;click&quot;, () =&gt; {
     console.error(error);
     return [];
   }
-}</code></pre>
-        <div class="topic-mission"><h4>Mission</h4><p>Move a helper function into a module and import it. Then write an async loader that checks response.ok and provides a useful fallback.</p></div>
-        <div class="topic-check"><h4>Check your understanding</h4><p>What does await do inside an async function?</p></div>
-      </div>
-    </details>
-  </section>
-  <section class="lesson-finish" aria-labelledby="finish-title">
-    <h2 id="finish-title">Mission debrief</h2>
-    <ul><li>Can you explain the main idea in your own words?</li><li>Did you build and test the mission in a browser or project?</li><li>Can you identify one improvement you would make next?</li></ul>
-    <button type="button" data-done="javascript">Mark complete</button>
-  </section>
-  <p><a class="back-link" href="mission.html">← Back to Mission</a></p>
-</main>
-</body>
-</html>
+}</code></pre><div class="topic-mission"><h4>Mission</h4><p>Move a helper function into a module and import it. Then write an async loader that checks response.ok and provides a useful fallback.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What does await do inside an async function?</p></div></div></details><details class="lesson-topic" id="topic-javascript-7"><summary><span class="topic-number">07</span><span class="topic-name">Booleans, comparisons and branching</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Booleans, comparisons and branching</h3><p>Boolean expressions produce true or false. Use clear comparisons and guard clauses to handle unusual cases early. Keep user-facing messages specific and helpful.</p><h4>Example</h4><pre><code>function getStatus(score) {
+  if (score &lt; 0 || score &gt; 100) return &quot;Score must be 0–100&quot;;
+  if (score &gt;= 60) return &quot;Passed&quot;;
+  return &quot;Keep practicing&quot;;
+}</code></pre><div class="topic-mission"><h4>Mission</h4><p>Write a function that checks a quiz score and returns pass, practice or invalid-score feedback. Try the boundary values 0, 60 and 100.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What is a boundary value worth testing in this example?</p></div></div></details><details class="lesson-topic" id="topic-javascript-8"><summary><span class="topic-number">08</span><span class="topic-name">Safe DOM rendering</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Safe DOM rendering</h3><p>DOM methods create and update elements. Use textContent for plain text and explicit element creation when displaying user-entered data. Treat anything from a form as untrusted input.</p><h4>Example</h4><pre><code>const item = document.createElement(&quot;li&quot;);
+item.textContent = userEnteredTitle;
+document.querySelector(&quot;#tasks&quot;).append(item);</code></pre><div class="topic-mission"><h4>Mission</h4><p>Take text from a form and add it as a list item using textContent. Test text containing angle brackets and confirm it displays as text.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why should form input not be inserted as raw HTML?</p></div></div></details><section class="project-milestone" aria-labelledby="project-javascript-8">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 8</p><h3 id="project-javascript-8">Project 2 · Task tracker</h3><p>Build add, complete, remove and filter behavior. Validate input, render safely and save demo data in this browser.</p>
+  <form class="project-submit" data-project-submit data-project-id="javascript-8">
+   <label for="repo-javascript-8">Your public GitHub repository URL</label>
+   <input id="repo-javascript-8" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,0,0" data-quiz-id="javascript-8">
+  <h3>Quick quiz · Lessons 5–8</h3><p>Choose one answer for each question.</p><fieldset><legend>1. Which method selects only matching array items?</legend><label class="quiz-option"><input type="radio" name="javascript-8-q1" value="0" required> map</label><label class="quiz-option"><input type="radio" name="javascript-8-q1" value="1" required> filter</label><label class="quiz-option"><input type="radio" name="javascript-8-q1" value="2" required> reduce</label></fieldset><fieldset><legend>2. What is safer for showing user text in the DOM?</legend><label class="quiz-option"><input type="radio" name="javascript-8-q2" value="0" required> textContent</label><label class="quiz-option"><input type="radio" name="javascript-8-q2" value="1" required> Raw innerHTML</label><label class="quiz-option"><input type="radio" name="javascript-8-q2" value="2" required> document.write</label></fieldset><fieldset><legend>3. What does fetch return?</legend><label class="quiz-option"><input type="radio" name="javascript-8-q3" value="0" required> A promise</label><label class="quiz-option"><input type="radio" name="javascript-8-q3" value="1" required> A number</label><label class="quiz-option"><input type="radio" name="javascript-8-q3" value="2" required> An HTML element</label></fieldset><fieldset><legend>4. Why derive a completed count from the task list?</legend><label class="quiz-option"><input type="radio" name="javascript-8-q4" value="0" required> It avoids duplicate state getting out of sync</label><label class="quiz-option"><input type="radio" name="javascript-8-q4" value="1" required> It makes the app use less HTML</label><label class="quiz-option"><input type="radio" name="javascript-8-q4" value="2" required> It prevents all errors</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form><details class="lesson-topic" id="topic-javascript-9"><summary><span class="topic-number">09</span><span class="topic-name">Forms and validation</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Forms and validation</h3><p>A submit event belongs to the form. Prevent the default navigation only when your JavaScript handles submission. Validate required values and associate feedback with the relevant control.</p><h4>Example</h4><pre><code>form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  const data = new FormData(form);
+  const title = String(data.get(&quot;title&quot;) || &quot;&quot;).trim();
+  if (!title) return showError(&quot;Add a title first.&quot;);
+  addTask(title);
+});</code></pre><div class="topic-mission"><h4>Mission</h4><p>Build an add-task form that trims whitespace, rejects empty names and shows an inline error that clears after correction.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why is trimming whitespace useful during validation?</p></div></div></details><details class="lesson-topic" id="topic-javascript-10"><summary><span class="topic-number">10</span><span class="topic-name">Event bubbling and delegation</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Event bubbling and delegation</h3><p>Events bubble from a target through its ancestors. Event delegation lets one listener handle interactions for many similar children. Check the event target carefully before acting.</p><h4>Example</h4><pre><code>list.addEventListener(&quot;click&quot;, (event) =&gt; {
+  const removeButton = event.target.closest(&quot;[data-remove]&quot;);
+  if (!removeButton || !list.contains(removeButton)) return;
+  removeButton.closest(&quot;li&quot;).remove();
+});</code></pre><div class="topic-mission"><h4>Mission</h4><p>Use one delegated click listener to remove any task from a list. Make sure clicking elsewhere in the list does not remove an item.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What is the benefit of delegation for a list that changes over time?</p></div></div></details><details class="lesson-topic" id="topic-javascript-11"><summary><span class="topic-number">11</span><span class="topic-name">State, rendering and derived values</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>State, rendering and derived values</h3><p>Keep one source of truth for data. Render the UI from state instead of making unrelated DOM edits. Calculate summaries from the source data rather than storing duplicate values that can drift out of sync.</p><h4>Example</h4><pre><code>const tasks = [{ done: true }, { done: false }];
+const doneCount = tasks.filter((task) =&gt; task.done).length;
+status.textContent = `${doneCount} of ${tasks.length} complete`;</code></pre><div class="topic-mission"><h4>Mission</h4><p>Build a task tracker with one task array and a derived completed count. Toggle a task and refresh the count from the updated data.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why can storing a duplicate completed count cause bugs?</p></div></div></details><section class="project-milestone" aria-labelledby="project-javascript-11">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 11</p><h3 id="project-javascript-11">Project 3 · Project board</h3><p>Use modules, data helpers, form feedback and tests to organize projects by status.</p>
+  <form class="project-submit" data-project-submit data-project-id="javascript-11">
+   <label for="repo-javascript-11">Your public GitHub repository URL</label>
+   <input id="repo-javascript-11" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,0,0" data-quiz-id="javascript-11">
+  <h3>Quick quiz · Lessons 8–11</h3><p>Choose one answer for each question.</p><fieldset><legend>1. Which method selects only matching array items?</legend><label class="quiz-option"><input type="radio" name="javascript-11-q1" value="0" required> map</label><label class="quiz-option"><input type="radio" name="javascript-11-q1" value="1" required> filter</label><label class="quiz-option"><input type="radio" name="javascript-11-q1" value="2" required> reduce</label></fieldset><fieldset><legend>2. What is safer for showing user text in the DOM?</legend><label class="quiz-option"><input type="radio" name="javascript-11-q2" value="0" required> textContent</label><label class="quiz-option"><input type="radio" name="javascript-11-q2" value="1" required> Raw innerHTML</label><label class="quiz-option"><input type="radio" name="javascript-11-q2" value="2" required> document.write</label></fieldset><fieldset><legend>3. What does fetch return?</legend><label class="quiz-option"><input type="radio" name="javascript-11-q3" value="0" required> A promise</label><label class="quiz-option"><input type="radio" name="javascript-11-q3" value="1" required> A number</label><label class="quiz-option"><input type="radio" name="javascript-11-q3" value="2" required> An HTML element</label></fieldset><fieldset><legend>4. Why derive a completed count from the task list?</legend><label class="quiz-option"><input type="radio" name="javascript-11-q4" value="0" required> It avoids duplicate state getting out of sync</label><label class="quiz-option"><input type="radio" name="javascript-11-q4" value="1" required> It makes the app use less HTML</label><label class="quiz-option"><input type="radio" name="javascript-11-q4" value="2" required> It prevents all errors</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form><details class="lesson-topic" id="topic-javascript-12"><summary><span class="topic-number">12</span><span class="topic-name">Browser storage</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Browser storage</h3><p>localStorage stores strings for the same browser origin. JSON can serialize simple arrays and objects. Storage is not a secure database, can be unavailable, and does not sync between devices.</p><h4>Example</h4><pre><code>function saveTasks(tasks) {
+  try { localStorage.setItem(&quot;tasks&quot;, JSON.stringify(tasks)); }
+  catch { showMessage(&quot;Could not save on this device.&quot;); }
+}</code></pre><div class="topic-mission"><h4>Mission</h4><p>Save and restore a small task list. Handle invalid JSON and storage errors with a useful fallback.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>What is one limitation of localStorage compared with a server database?</p></div></div></details><details class="lesson-topic" id="topic-javascript-13"><summary><span class="topic-number">13</span><span class="topic-name">Async JavaScript and fetch</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Async JavaScript and fetch</h3><p>fetch returns a promise. Check response.ok before using the body. Show loading and error states so users know whether a request is working or failed.</p><h4>Example</h4><pre><code>async function getProjects() {
+  const response = await fetch(&quot;projects.json&quot;);
+  if (!response.ok) throw new Error(&quot;Request failed&quot;);
+  return response.json();
+}</code></pre><div class="topic-mission"><h4>Mission</h4><p>Load example project data from a JSON file. Show a loading message first and a friendly error if the request fails.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why should code check response.ok after fetch?</p></div></div></details><details class="lesson-topic" id="topic-javascript-14"><summary><span class="topic-number">14</span><span class="topic-name">Modules and code organization</span><span class="topic-action">Open lesson</span></summary><div class="topic-content"><h3>Modules and code organization</h3><p>Modules let files expose only the functions they intend to share. Keep DOM wiring separate from pure helpers when that makes behavior easier to understand and test.</p><h4>Example</h4><pre><code>// tasks.js
+export function countDone(tasks) { return tasks.filter((task) =&gt; task.done).length; }
+// app.js
+import { countDone } from &quot;./tasks.js&quot;;</code></pre><div class="topic-mission"><h4>Mission</h4><p>Move one data helper into a module. Import it from the page entry file and confirm the page is served over a local server.</p></div><div class="topic-check"><h4>Check your understanding</h4><p>Why do browsers often require a local server for ES modules?</p></div></div></details><section class="project-milestone" aria-labelledby="project-javascript-14">
+  <p class="milestone-label">BUILD AND SHARE · AFTER LESSON 14</p><h3 id="project-javascript-14">Capstone · JavaScript project board</h3><p>Add search, filters, persistence, accessible controls and a README with test steps and screenshots.</p>
+  <form class="project-submit" data-project-submit data-project-id="javascript-14">
+   <label for="repo-javascript-14">Your public GitHub repository URL</label>
+   <input id="repo-javascript-14" name="repoUrl" type="url" inputmode="url" placeholder="https://github.com/username/project" pattern="https://github\.com/[^/]+/[^/#?]+/?" required>
+   <button type="submit">Save project link</button><p class="submission-status" data-submission-status role="status" aria-live="polite">Saved only in this browser.</p>
+  </form>
+ </section><form class="lesson-quiz" data-quiz data-answers="1,0,0,0" data-quiz-id="javascript-14">
+  <h3>Quick quiz · Lessons 11–14</h3><p>Choose one answer for each question.</p><fieldset><legend>1. Which method selects only matching array items?</legend><label class="quiz-option"><input type="radio" name="javascript-14-q1" value="0" required> map</label><label class="quiz-option"><input type="radio" name="javascript-14-q1" value="1" required> filter</label><label class="quiz-option"><input type="radio" name="javascript-14-q1" value="2" required> reduce</label></fieldset><fieldset><legend>2. What is safer for showing user text in the DOM?</legend><label class="quiz-option"><input type="radio" name="javascript-14-q2" value="0" required> textContent</label><label class="quiz-option"><input type="radio" name="javascript-14-q2" value="1" required> Raw innerHTML</label><label class="quiz-option"><input type="radio" name="javascript-14-q2" value="2" required> document.write</label></fieldset><fieldset><legend>3. What does fetch return?</legend><label class="quiz-option"><input type="radio" name="javascript-14-q3" value="0" required> A promise</label><label class="quiz-option"><input type="radio" name="javascript-14-q3" value="1" required> A number</label><label class="quiz-option"><input type="radio" name="javascript-14-q3" value="2" required> An HTML element</label></fieldset><fieldset><legend>4. Why derive a completed count from the task list?</legend><label class="quiz-option"><input type="radio" name="javascript-14-q4" value="0" required> It avoids duplicate state getting out of sync</label><label class="quiz-option"><input type="radio" name="javascript-14-q4" value="1" required> It makes the app use less HTML</label><label class="quiz-option"><input type="radio" name="javascript-14-q4" value="2" required> It prevents all errors</label></fieldset><button type="submit">Check answers</button><p data-quiz-result class="quiz-result" role="status" aria-live="polite"></p>
+ </form></section><section class="lesson-finish"><h2>Mission debrief</h2><ul><li>Can you explain the idea without copying the example?</li><li>Did you build and test the project?</li><li>Did you save your project to GitHub and add its link above?</li></ul><button type="button" data-done="javascript">Mark complete</button></section><p><a class="back-link" href="mission.html">← Back to Mission</a></p></main></body></html>
