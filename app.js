@@ -1,5 +1,5 @@
 import { PART_2_IDS } from './js/curriculum.js?v=lessonprogress2';
-import { isPart2Unlocked, toggleChapterCompletion, toggleLessonCompletion } from './js/progress.js?v=lessonprogress2';
+import { isPart2Unlocked, toggleChapterCompletion, toggleLessonCompletion, getTrackLessonStats } from './js/progress.js?v=lessonprogress2';
 import { loadProgress, saveProgress } from './js/storage.js?v=lessonprogress2';
 import {
   handleLockedMissionClick,
@@ -32,9 +32,11 @@ document.addEventListener('click', (e) => {
       currentState = saved.state;
       renderAll(currentState);
       const chapter = currentState.chapters[main.dataset.chapterId];
+      const level = getTrackLessonStats(currentState, main.dataset.chapterId)
+        .find((item) => item.id === (main.dataset.courseLevel || 'foundation'));
       showToast(chapter.completed
-        ? 'All 14 lessons complete! This track is now complete.'
-        : `Lesson ${lessonBtn.dataset.lessonDone} saved. ${chapter.lessonsDone.length}/14 lessons complete.`);
+        ? 'All three levels complete! This Frontend track is complete.'
+        : `${level.title} progress saved: ${level.done}/${level.total} lessons.`);
     }
     return;
   }

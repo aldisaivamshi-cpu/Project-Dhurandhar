@@ -38,6 +38,9 @@ nav a[aria-current="page"] { color: var(--red); }
 .skills li > a { min-width: 7rem; color: inherit; font-weight: 750; }
 .skills li > span { margin-left: auto; text-align: right; }
 .skills progress { flex-basis: 100%; width: 100%; height: .7rem; accent-color: var(--red); }
+.track-levels { display: grid; flex-basis: 100%; grid-template-columns: 1fr; gap: .25rem .7rem; margin: .35rem 0 .8rem; }
+.track-levels span { margin: 0; font-size: .86rem; }
+.track-levels progress { margin: 0 0 .35rem; height: .45rem; }
 .hero > p[data-lesson-percent] { margin-bottom: .4rem; color: var(--muted); font-weight: 700; }
 .hero progress { width: min(100%, 650px); accent-color: var(--red); }
 
