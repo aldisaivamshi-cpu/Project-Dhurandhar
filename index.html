@@ -15,77 +15,88 @@
     <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
     <link rel="icon" href="images/favicon.png" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Project Dhurandhar</title>
-  <link rel="stylesheet" href="responsive.css">
-<script type="module" src="app.js"></script>
-</head>
+    <link rel="stylesheet" href="responsive.css" />
+    <title>Project Dhurandhar | Mission-Based Full-Stack Learning</title>
+    <link rel="canonical" href="https://aldisaivamshi-cpu.github.io/Project-Dhurandhar/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Project Dhurandhar | Mission-Based Full-Stack Learning" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aldisaivamshi-cpu.github.io/Project-Dhurandhar/" />
+    <script type="module" src="app.js"></script>
+  </head>
   <body>
     <header>
-      <nav>
-        <span style="font-size: 24px">Project Dhurandhar</span>
-        <span><a href="index.html">Home</a></span>
-        <span><a href="mission.html">Mission</a></span>
-        <span><a href="my_progress.html">My Progress</a></span>
-        <span><a href = "login.html">Login/signin</a></span>
-        <span><a href = "signup.html">SignUp/Register</a></span>
-        <button class="btn" data-href="mission.html">Start Mission</button>
+      <nav aria-label="Primary navigation">
+        <a href="index.html" class="brand">Project Dhurandhar</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="mission.html">Mission</a>
+        <a href="my_progress.html">My Progress</a>
+        <a href="login.html">Login/signin</a>
+        <a href="signup.html">SignUp/Register</a>
+        <a href="mission.html" class="btn nav-cta">Start Mission</a>
       </nav>
     </header>
     <main>
       <section class="hero">
         <div class="operation-status">
-    <div class="hud-circle">
-        <span class="status-label">OPERATION</span>
-        <h2>ACTIVE</h2>
-    </div>
-</div>
-        <ul type="square">
-          <li style="margin-top: 20px; font-size: 18px">
-            Full Stack Training Program
-          </li>
+          <a href="mission.html" class="hud-link" aria-label="Operation Active — Go to Mission Dashboard">
+            <div class="hud-circle">
+              <span class="status-label">OPERATION</span>
+              <h2>ACTIVE</h2>
+            </div>
+          </a>
+        </div>
+        <ul class="hero-tag-list">
+          <li class="hero-tag">Full Stack Training Program</li>
         </ul>
-        <h2>Welcome to Project Dhurandhar</h2>
-        <p type="mission" style="margin-top: 20px; font-size: 18px">
+        <h1>Welcome to Project Dhurandhar</h1>
+        <p class="hero-lead">
           Project Dhurandhar is a mission-based learning website designed to
           help students learn tech skills for internships. Our platform provides
           a structured learning path with hands-on projects and real-world
           challenges.
         </p>
-        <button class="btn" placeholder="Start Mission" data-href="mission.html">Start Mission</button>
-        <button class="btn" placeholder="Explore The Program" data-href="mission.html">
-          Explore The Program</button
-        ><br />
-        <div class="motivation" style="margin-top: 20px; font-size: 18px">
-          <span>.</span>
-          <span type="circle">LEARN</span>
-          <span>.</span>
-          <span type="circle">CODE</span>
-          <span>.</span>
-          <span type="circle">BUILD</span>
-          <span>.</span>
-          <span type="circle">DEPLOY</span>
-          <span>.</span>
-          <span type="circle">REPEAT</span>
+        <div class="hero-actions">
+          <a class="btn" href="mission.html">Start Mission</a>
+          <a class="btn" href="mission.html#frontend">Explore The Program</a>
+        </div>
+        <div class="motivation">
+          <span aria-hidden="true">.</span>
+          <span>LEARN</span>
+          <span aria-hidden="true">.</span>
+          <span>CODE</span>
+          <span aria-hidden="true">.</span>
+          <span>BUILD</span>
+          <span aria-hidden="true">.</span>
+          <span>DEPLOY</span>
+          <span aria-hidden="true">.</span>
+          <span>REPEAT</span>
         </div>
       </section>
 
       <section class="mission">
         <article class="part1">
+          <span class="part-badge badge-unlocked" data-part1-badge>OPEN ACCESS · 0/4 DONE</span>
           <h2>Part 1: Front-End Development</h2>
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>React</span><br />
-          <button data-href="mission.html#frontend">Start Part 1</button>
+          <div class="part-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>React</span>
+          </div>
+          <a class="btn part-cta" href="mission.html#frontend">Start Part 1</a>
         </article>
-        <article class="part2">
+        <article class="part2 is-locked">
+          <span class="part-badge badge-locked" data-part2-badge>LOCKED · 0/4 FRONTEND DONE</span>
           <h2>Part 2: Back-End Development</h2>
-          <span>Python</span>
-          <span>FastAPI</span>
-          <span>Database</span>
-          <span>API's</span>
-          <span>Authentication</span><br />
-          <button data-href="mission.html#backend">Start Part 2</button>
+          <div class="part-tags">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>Database</span>
+            <span>API's</span>
+            <span>Authentication</span>
+          </div>
+          <a class="btn part-cta" data-part2-cta href="mission.html#frontend">Locked — Complete Part 1</a>
         </article>
       </section>
 
@@ -103,13 +114,13 @@
       <h3>Connect with me</h3>
       <div class="social-media">
         <a href="https://www.linkedin.com/in/sai-vamshi-aldi-8b3497384/"
-          ><img src="images/Pasted image (3).png" alt="LinkedIn Logo" />LinkedIn</a
+          ><img class="social-icon-light" src="images/Pasted image (3).png" alt="LinkedIn Logo" />LinkedIn</a
         >
         <a href="https://github.com/aldisaivamshi-cpu"
-          ><img src="images/Pasted image (4).png" alt="GitHub Logo" />GitHub</a
+          ><img class="social-icon-light" src="images/Pasted image (4).png" alt="GitHub Logo" />GitHub</a
         >
         <a href="https://www.instagram.com/sai_vamshi005"
-          ><img src="images/Pasted image (2).png" alt="Instagram Logo" />Instagram</a
+          ><img class="social-icon-light" src="images/Pasted image (2).png" alt="Instagram Logo" />Instagram</a
         >
       </div>
     </footer>

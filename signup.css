@@ -3,6 +3,8 @@
    SIGNUP PAGE - CINEMATIC DARK UI
 ===================================== */
 
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@600;800&display=swap");
+
 /* RESET */
 * {
     margin: 0;
@@ -12,6 +14,8 @@
 
 /* VARIABLES */
 :root {
+    color-scheme: dark;
+    --bg: #070707;
     --background: #070707;
     --card: #121212;
     --red: #ff202d;
@@ -23,16 +27,23 @@
 
 /* BODY */
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
     color: var(--white);
     min-height: 100vh;
 }
 
+h1, h2, h3, .brand {
+    font-family: "Orbitron", sans-serif;
+}
+
 /* NAVBAR */
 .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     width: 100%;
-    padding: 22px 6%;
+    padding: 20px 5%;
     border-bottom: 1px solid var(--border);
     background: #090909;
 }
@@ -40,35 +51,46 @@ body {
 .navbar nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 28px;
     flex-wrap: wrap;
-    gap: 20px;
 }
 
 .brand {
+    margin-right: auto;
     color: var(--red);
-    font-size: 25px;
-    font-weight: bold;
+    font-size: 22px;
+    font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
 }
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-}
-
-.nav-links a {
+.navbar nav a:not(.brand):not(.btn) {
     color: var(--muted);
     text-decoration: none;
     font-size: 15px;
+    font-weight: 600;
     transition: 0.3s;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
+.navbar nav a:not(.brand):not(.btn):hover,
+.navbar nav a[aria-current="page"] {
     color: var(--red);
+}
+
+.navbar .btn.nav-cta {
+    padding: 11px 22px;
+    background: linear-gradient(135deg, #ff2d3b, var(--dark-red));
+    border: 1px solid #ff4d58;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navbar .btn.nav-cta:hover {
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 32, 45, 0.45);
 }
 
 /* WELCOME SECTION */

@@ -38,10 +38,16 @@ nav a[aria-current="page"] { color: var(--red); }
 .skills span { color: var(--muted); }
 .skills progress { margin-top: 6px; }
 
-.missions article .skills + button {
+.missions article .skills + button,
+.missions article .skills + .btn,
+.missions article .btn {
   padding: 12px 24px;
   background: linear-gradient(135deg, #ff2d3b, var(--red-dark));
   border-color: #ff4d58;
+}
+
+.missions article.is-locked .skills {
+  opacity: 0.65;
 }
 
 .social-media img { filter: brightness(0) invert(0.8); }

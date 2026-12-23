@@ -19,6 +19,7 @@ html {
 }
 
 :root {
+    color-scheme: dark;
     --red: #ff202d;
     --dark-red: #a90012;
     --bg: #070707;
@@ -54,9 +55,10 @@ nav {
     padding: 15px 5%;
     display: flex;
     align-items: center;
-    gap: 35px;
+    gap: 28px;
 }
 
+nav a.brand,
 nav span:first-child {
     font-family: 'Orbitron', sans-serif;
     font-size: 21px;
@@ -75,7 +77,7 @@ nav a {
     transition: 0.3s;
 }
 
-nav a::after {
+nav a:not(.brand):not(.btn)::after {
     content: "";
     position: absolute;
     width: 0;
@@ -86,11 +88,17 @@ nav a::after {
     transition: width 0.3s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current="page"] {
     color: white;
 }
 
-nav a:hover::after {
+nav a[aria-current="page"] {
+    color: var(--red);
+}
+
+nav a:not(.brand):not(.btn):hover::after,
+nav a[aria-current="page"]::after {
     width: 100%;
 }
 
@@ -98,7 +106,12 @@ nav a:hover::after {
    BUTTONS
 ================================= */
 
-button {
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     font-family: 'Inter', sans-serif;
     background: linear-gradient(135deg, #ff2937, #b90014);
     color: white;
@@ -113,10 +126,12 @@ button {
     transition: 0.3s ease;
 }
 
-button:hover {
+button:hover,
+.btn:hover {
     transform: translateY(-3px);
     box-shadow: 0 0 25px rgba(255, 32, 45, 0.5);
     background: linear-gradient(135deg, #ff4652, #e0001a);
+    color: white;
 }
 
 /* =================================
@@ -156,9 +171,13 @@ button:hover {
 
 /* Hero list */
 
-.hero ul {
+.hero ul,
+.hero-tag-list {
     margin-left: 20px;
+    margin-top: 10px;
+    list-style-type: square;
     color: var(--red);
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -166,6 +185,7 @@ button:hover {
 
 /* Hero heading */
 
+.hero h1,
 .hero h2 {
     font-family: 'Orbitron', sans-serif;
     font-size: clamp(30px, 4vw, 55px);
@@ -181,7 +201,8 @@ button:hover {
 
 /* Hero paragraph */
 
-.hero p {
+.hero p,
+.hero-lead {
     max-width: 650px;
     font-size: 17px;
     color: #bcbcbc;
@@ -190,8 +211,15 @@ button:hover {
 
 /* Hero buttons */
 
-.hero button {
-    margin: 8px 10px 8px 0;
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.hero button,
+.hero-actions .btn {
     min-width: 170px;
 }
 
@@ -375,7 +403,11 @@ button:hover {
     margin-bottom: 25px;
 }
 
-.mission span {
+.part-tags {
+    margin-bottom: 18px;
+}
+
+.mission .part-tags span {
     display: inline-block;
     padding: 8px 13px;
     margin: 5px 4px 5px 0;
@@ -391,14 +423,50 @@ button:hover {
     transition: 0.3s;
 }
 
-.mission span:hover {
+.mission .part-tags span:hover {
     background: rgba(255, 32, 45, 0.15);
     border-color: var(--red);
     color: white;
 }
 
-.mission button {
-    margin-top: 25px;
+.part-badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.badge-locked {
+    background: rgba(255, 32, 45, 0.14);
+    border: 1px solid rgba(255, 32, 45, 0.45);
+    color: #ff8e95;
+}
+
+.badge-unlocked {
+    background: rgba(46, 204, 113, 0.14);
+    border: 1px solid rgba(46, 204, 113, 0.45);
+    color: #8ce9b1;
+}
+
+.mission .part2.is-locked {
+    border-color: rgba(255, 32, 45, 0.3);
+}
+
+.mission button,
+.mission .part-cta {
+    margin-top: 10px;
+}
+
+.hud-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
 }
 
 /* =================================
@@ -421,16 +489,13 @@ button:hover {
 }
 
 .features ul {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 18px;
+    list-style: none;
 }
 
-.features ul span {
-    flex: 1;
-    min-width: 180px;
+.features ul li {
     padding: 22px 15px;
     text-align: center;
 
@@ -446,9 +511,10 @@ button:hover {
     transition: 0.3s;
 }
 
-.features ul span:hover {
+.features ul li:hover {
     transform: translateY(-6px);
     background: #241013;
+    border-color: rgba(255, 32, 45, 0.7);
     box-shadow: 0 5px 25px rgba(255, 32, 45, 0.12);
 }
 
@@ -593,10 +659,10 @@ footer h3 {
     }
 
     .features ul {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
-    .features ul span {
+    .features ul li {
         width: 100%;
     }
 
@@ -650,7 +716,7 @@ body {
   background-attachment: fixed;
 }
 
-header, .mission article, .features ul span, footer, .hud-circle {
+header, .mission article, .features ul li, footer, .hud-circle {
   background: linear-gradient(140deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
@@ -659,8 +725,8 @@ header, .mission article, .features ul span, footer, .hud-circle {
 }
 
 .hero, .features { background: transparent; }
-.mission span { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
-.mission article:hover, .features ul span:hover { border-color: rgba(255,32,45,.7); }
+.mission .part-tags span { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+.mission article:hover, .features ul li:hover { border-color: rgba(255,32,45,.7); }
 
 /* ========== HUD ACTIONS ========== */
 .hud-circle {

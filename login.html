@@ -3,65 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sign in to Project Dhurandhar (demo UI)."
+    />
     <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
+    <link rel="icon" href="images/favicon.png" />
     <link rel="stylesheet" href="login.css" />
-     <link rel="icon" href="images/favicon.png" />
-    <title>login page</title>
-  <link rel="stylesheet" href="responsive.css">
-<script type="module" src="app.js"></script>
-</head>
+    <link rel="stylesheet" href="responsive.css" />
+    <title>Login | Project Dhurandhar</title>
+    <script type="module" src="app.js"></script>
+  </head>
   <body>
     <header class="navbar">
-      <nav>
-        <span style="font-size: 24px">Project Dhurandhar</span>
-        <span><a href="index.html">Home</a></span>
-        <span><a href="login.html">Login/signin</a></span>
-        <span><a href="signup.html">SignUp/Register</a></span>
+      <nav aria-label="Primary navigation">
+        <a href="index.html" class="brand">Project Dhurandhar</a>
+        <a href="index.html">Home</a>
+        <a href="mission.html">Mission</a>
+        <a href="my_progress.html">My Progress</a>
+        <a href="login.html" aria-current="page">Login/signin</a>
+        <a href="signup.html">SignUp/Register</a>
+        <a href="mission.html" class="btn nav-cta">Start Mission</a>
       </nav>
-      <main class="content">
+    </header>
+
+    <main>
+      <section class="content">
         <h1>Welcome to the Project Dhurandhar Login Page.</h1>
         <p>Please enter your credentials to log in.</p>
         <p>
-          if you don't have an account, please
+          If you don't have an account, please
           <a href="signup.html">sign up</a>.
         </p>
-      </main>
-    </header>
-    <form method="post" class="login-form" style="margin-top: 20px">
-      <h1>Login</h1>
-      <input
-        type="text"
-        placeholder="Username"
-        name="username"
-        required
-      /><br />
-      <input
-        type="password"
-        placeholder="Password"
-        name="password"
-        required
-      /><br />
-      <span
-        ><h5>
-          <button type="submit">Login</button>
-          <div class="remember-me">
-    <label>
-        <input type="checkbox" name="remember">
-        Remember me
-    </label>
-</div>
-        </h5></span
-      >
+      </section>
 
-      <p>Password reset will be added with the backend.</p>
+      <form method="post" class="login-form">
+        <h2>Login</h2>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input
+            id="login-username"
+            type="text"
+            placeholder="Username"
+            name="username"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            placeholder="Password"
+            name="password"
+            required
+          />
+        </div>
+        <button type="submit">Login</button>
+        <div class="remember-me">
+          <label>
+            <input type="checkbox" name="remember" />
+            Remember me
+          </label>
+        </div>
 
-      <footer class="social-login" style="margin-top: 2cm;">
-        <p> *You can also login with your social media accounts.*</p>
-          
-          <img src="images/Pasted image.png" alt="Google Icon"  class = "social-icon"/><h5 style="margin-top:0%;">Google</h5>
-          <img src="images/Pasted image (4).png" alt="GitHub Icon"  class = "social-icon"/><h5 style="margin-top:0%;">GitHub</h5>
-          
-      </footer>
-    </form>
+        <p class="form-note">Password reset will be added with the backend.</p>
+
+        <div class="social-login">
+          <p>*You can also login with your social media accounts.*</p>
+          <div class="social-login-buttons">
+            <span class="social-item">
+              <img src="images/Pasted image.png" alt="Google Icon" class="social-icon social-icon-light" />
+              <span>Google</span>
+            </span>
+            <span class="social-item">
+              <img src="images/Pasted image (4).png" alt="GitHub Icon" class="social-icon social-icon-light" />
+              <span>GitHub</span>
+            </span>
+          </div>
+        </div>
+      </form>
+    </main>
   </body>
 </html>

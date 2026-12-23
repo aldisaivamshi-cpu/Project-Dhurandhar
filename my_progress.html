@@ -3,24 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Track your Project Dhurandhar Frontend and Backend mission completion progress."
+  />
   <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
-  <title>My Progress</title>
+  <title>My Progress | Project Dhurandhar</title>
+  <link rel="icon" href="images/favicon.png" />
   <link rel="stylesheet" href="mission.css" />
-  <link rel="stylesheet" href="progress.css">
-   <link rel="icon" href="images/favicon.png" />
-<link rel="stylesheet" href="responsive.css">
-<script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="progress.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <header>
-    <nav>
-      <span style="font-size: 24px">Project Dhurandhar</span>
+    <nav aria-label="Primary navigation">
+      <a href="index.html" class="brand">Project Dhurandhar</a>
       <a href="index.html">Home</a>
       <a href="mission.html">Mission</a>
       <a href="my_progress.html" aria-current="page">My Progress</a>
       <a href="login.html">Login/signin</a>
       <a href="signup.html">SignUp/Register</a>
-      <button type="button" data-href="mission.html">Start Mission</button>
+      <a href="mission.html" class="btn nav-cta">Start Mission</a>
     </nav>
   </header>
 
@@ -35,23 +39,30 @@
 
     <section class="stats">
       <div><strong data-text="done">0 / 9</strong>Skills completed</div>
-<div><strong data-text="left">9</strong>Skills remaining</div>
-</section>
+      <div><strong data-text="left">9</strong>Skills remaining</div>
+    </section>
 
     <section class="missions">
       <article>
-        <h2>Frontend</h2>
+        <div class="mission-card-head">
+          <h2>Frontend</h2>
+          <span class="status-pill status-unlocked" data-part1-summary>0 / 4 (0%)</span>
+        </div>
         <ul class="skills">
-          <li data-skill="html">HTML5 <span>100%</span><progress value="100" max="100"></progress></li>
-          <li data-skill="css">CSS3 <span>100%</span><progress value="100" max="100"></progress></li>
-          <li data-skill="javascript">JavaScript <span>30%</span><progress value="30" max="100"></progress></li>
+          <li data-skill="html">HTML5 <span>0%</span><progress value="0" max="100"></progress></li>
+          <li data-skill="css">CSS3 <span>0%</span><progress value="0" max="100"></progress></li>
+          <li data-skill="javascript">JavaScript <span>0%</span><progress value="0" max="100"></progress></li>
           <li data-skill="react">React <span>0%</span><progress value="0" max="100"></progress></li>
         </ul>
-        <button type="button" data-href="mission.html">Continue Frontend</button>
+        <a class="btn" href="mission.html#frontend">Continue Frontend</a>
       </article>
 
-      <article>
-        <h2>Backend</h2>
+      <article class="is-locked" data-backend-progress-card>
+        <div class="mission-card-head">
+          <h2>Backend</h2>
+          <span class="status-pill status-locked" data-part2-summary>Locked</span>
+        </div>
+        <p class="lock-banner" data-backend-locked-notice>Complete all 4 Part 1 chapters to unlock Backend missions.</p>
         <ul class="skills">
           <li data-skill="python">Python <span>0%</span><progress value="0" max="100"></progress></li>
           <li data-skill="fastapi">FastAPI <span>0%</span><progress value="0" max="100"></progress></li>
@@ -59,7 +70,7 @@
           <li data-skill="apis">API's <span>0%</span><progress value="0" max="100"></progress></li>
           <li data-skill="authentication">Authentication <span>0%</span><progress value="0" max="100"></progress></li>
         </ul>
-        <button type="button" data-href="mission.html#backend">Start Backend</button>
+        <a class="btn" data-backend-cta href="mission.html#frontend">Continue Part 1</a>
       </article>
     </section>
   </main>
@@ -67,9 +78,9 @@
   <footer>
     <h3>Connect with me</h3>
     <div class="social-media">
-      <a href="https://www.linkedin.com/in/sai-vamshi-aldi-8b3497384/"><img src="images/Pasted image (3).png" alt="" />LinkedIn</a>
-      <a href="https://github.com/aldisaivamshi-cpu"><img src="images/Pasted image (4).png" alt="" />GitHub</a>
-      <a href="https://www.instagram.com/sai_vamshi005"><img src="images/Pasted image (2).png" alt="" />Instagram</a>
+      <a href="https://www.linkedin.com/in/sai-vamshi-aldi-8b3497384/"><img class="social-icon-light" src="images/Pasted image (3).png" alt="LinkedIn Logo" />LinkedIn</a>
+      <a href="https://github.com/aldisaivamshi-cpu"><img class="social-icon-light" src="images/Pasted image (4).png" alt="GitHub Logo" />GitHub</a>
+      <a href="https://www.instagram.com/sai_vamshi005"><img class="social-icon-light" src="images/Pasted image (2).png" alt="Instagram Logo" />Instagram</a>
     </div>
   </footer>
 </body>

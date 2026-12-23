@@ -3,99 +3,139 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Part 1 Frontend and Part 2 Backend missions in Project Dhurandhar."
+    />
     <meta name="google-site-verification" content="fHz0SD9BHPfbBk2Pyq-jz7eps8n_BMD5ETVnlySz00M" />
-    <link rel="stylesheet" href="mission.css">
-     <link rel="icon" href="images/favicon.png" />
-    <title>Mission</title>
-  <link rel="stylesheet" href="responsive.css">
-<script type="module" src="app.js"></script>
-</head>
+    <link rel="icon" href="images/favicon.png" />
+    <link rel="stylesheet" href="mission.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <title>Mission | Project Dhurandhar</title>
+    <script type="module" src="app.js"></script>
+  </head>
   <body>
-      <header>
-        <nav>
-          <span style="font-size: 24px">Project Dhurandhar</span>
-          <span><a href="index.html">Home</a></span>
-          <span><a href="mission.html">Mission</a></span>
-          <span><a href="my_progress.html">My Progress</a></span>
-          <span><a href="login.html">Login/signin</a></span>
-          <span><a href="signup.html">SignUp/Register</a></span>
-          <button class="btn" data-href="mission.html">Start Mission</button>
-        </nav>
-      </header>
+    <header>
+      <nav aria-label="Primary navigation">
+        <a href="index.html" class="brand">Project Dhurandhar</a>
+        <a href="index.html">Home</a>
+        <a href="mission.html" aria-current="page">Mission</a>
+        <a href="my_progress.html">My Progress</a>
+        <a href="login.html">Login/signin</a>
+        <a href="signup.html">SignUp/Register</a>
+        <a href="mission.html" class="btn nav-cta">Start Mission</a>
+      </nav>
+    </header>
 
-      <main>
-        <section class="hero">
-          <h4>Your Mission</h4>
-          <h1>Mission : Learn.Build.Grow</h1>
-          <p>Complete the mission , unlock skills and become a professional developer.</p>
-          <button type="button" data-href="mission.html">Start Learning</button>
-          <button type="button" data-href="my_progress.html">View Progress</button>
+    <main>
+      <section class="hero">
+        <h4>Your Mission</h4>
+        <h1>Mission : Learn.Build.Grow</h1>
+        <p>Complete the mission, unlock skills and become a professional developer.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#frontend">Start Learning</a>
+          <a class="btn" href="my_progress.html">View Progress</a>
+        </div>
 
-          <div class="motivation">
-            "Dream Big....<br/>
-            Code Bigger ... "<br/>
-            <p>-By Project Dhurandhar Team</p>
-          </div>
-        </section>
+        <div class="motivation">
+          "Dream Big....<br />
+          Code Bigger ... "<br />
+          <p>-By Project Dhurandhar Team</p>
+        </div>
+      </section>
 
-        <section class="missions">
-          <article class="frontend-missions" id="frontend">
+      <section class="missions">
+        <article class="frontend-missions" id="frontend">
+          <div class="mission-card-head">
             <h2>Frontend Missions</h2>
-            <p>Master the web technologies first!</p>
-            <h4>Part1</h4>
-            <div class="technology-grid">
-              <button class="technology-button" type="button" data-href="learn-html.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="HTML5 logo"><span>HTML5</span></button>
-              <button class="technology-button" type="button" data-href="learn-css.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="CSS3 logo"><span>CSS3</span></button>
-              <button class="technology-button" type="button" data-href="learn-javascript.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript logo"><span>JavaScript</span></button>
-              <button class="technology-button" type="button" data-href="learn-react.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="React logo"><span>React</span></button>
-            </div>
-          </article>
+            <span class="status-pill status-unlocked" data-part1-status>0 / 4 completed</span>
+          </div>
+          <p>Master the web technologies first! Complete all 4 in any order to unlock Part 2.</p>
+          <h4>Part 1</h4>
+          <div class="technology-grid">
+            <a class="technology-button" data-chapter-link="html" href="learn-html.html">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="HTML5 logo" />
+              <span>HTML5</span>
+            </a>
+            <a class="technology-button" data-chapter-link="css" href="learn-css.html">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="CSS3 logo" />
+              <span>CSS3</span>
+            </a>
+            <a class="technology-button" data-chapter-link="javascript" href="learn-javascript.html">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript logo" />
+              <span>JavaScript</span>
+            </a>
+            <a class="technology-button" data-chapter-link="react" href="learn-react.html">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="React logo" />
+              <span>React</span>
+            </a>
+          </div>
+        </article>
 
-          <article class="backend-missions" id="backend">
+        <article class="backend-missions is-locked" id="backend">
+          <div class="mission-card-head">
             <h2>Backend Missions</h2>
-            <p>Power the logic behind the scenes!</p>
-            <h4>Part2</h4>
-            <div class="technology-grid">
-              <button class="technology-button" type="button" data-href="learn-python.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/python/python-original.svg" alt="Python logo"><span>Python</span></button>
-              <button class="technology-button" type="button" data-href="learn-fastapi.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/fastapi/fastapi-original.svg" alt="FastAPI logo"><span>FastAPI</span></button>
-              <button class="technology-button" type="button" data-href="learn-database.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo"><span>Database</span></button>
-              <button class="technology-button" type="button" data-href="learn-apis.html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/swagger/swagger-original.svg" alt="Swagger API logo"><span>REST APIs</span></button>
-              <button class="technology-button" type="button" data-href="learn-authentication.html"><span class="auth-symbol" aria-hidden="true">⌑</span><span>Authentication</span></button>
-            </div>
-          </article>
+            <span class="status-pill status-locked" data-part2-status>Locked · 0 / 4 Part 1 completed to unlock</span>
+          </div>
+          <p>Power the logic behind the scenes!</p>
+          <div class="lock-banner" data-part2-lock-banner></div>
+          <h4>Part 2</h4>
+          <div class="technology-grid">
+            <a class="technology-button is-locked-item" data-chapter-link="python" href="learn-python.html" aria-disabled="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/python/python-original.svg" alt="Python logo" />
+              <span>Python</span>
+            </a>
+            <a class="technology-button is-locked-item" data-chapter-link="fastapi" href="learn-fastapi.html" aria-disabled="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/fastapi/fastapi-original.svg" alt="FastAPI logo" />
+              <span>FastAPI</span>
+            </a>
+            <a class="technology-button is-locked-item" data-chapter-link="database" href="learn-database.html" aria-disabled="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL logo" />
+              <span>Database</span>
+            </a>
+            <a class="technology-button is-locked-item" data-chapter-link="apis" href="learn-apis.html" aria-disabled="true">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/swagger/swagger-original.svg" alt="Swagger API logo" />
+              <span>REST APIs</span>
+            </a>
+            <a class="technology-button is-locked-item" data-chapter-link="authentication" href="learn-authentication.html" aria-disabled="true">
+              <span class="auth-symbol" aria-hidden="true">⌑</span>
+              <span>Authentication</span>
+            </a>
+          </div>
+        </article>
 
-          <aside class="progress-card">
-            <h4>Your Progress</h4>
-            <progress data-overall value="0" max="100"></progress><br/><br/>
-            <button type="button" data-href="my_progress.html">View Details</button>
-          </aside>
-        </section>
+        <aside class="progress-card">
+          <h4>Your Progress</h4>
+          <p class="progress-label" data-mission-percent>Overall completion: 0% (0 / 9)</p>
+          <progress data-overall value="0" max="100"></progress>
+          <p class="mission-breakdown" data-mission-breakdown>Part 1: 0/4 · Part 2: Locked</p>
+          <a class="btn" href="my_progress.html">View Details</a>
+        </aside>
+      </section>
 
-        <section class="how-it-works">
-          <ol>
-            <span>Learn</span>
-            <span>Practice</span>
-            <span>Build</span>
-            <span>Grow</span>
-          </ol>
-        </section>
-      </main>
+      <section class="how-it-works">
+        <ol>
+          <li>Learn</li>
+          <li>Practice</li>
+          <li>Build</li>
+          <li>Grow</li>
+        </ol>
+      </section>
+    </main>
 
-      <footer>
-        
+    <footer>
       <h3>Connect with me</h3>
       <div class="social-media">
         <a href="https://www.linkedin.com/in/sai-vamshi-aldi-8b3497384/"
-          ><img src="images/Pasted image (3).png" alt="LinkedIn Logo" />LinkedIn</a
+          ><img class="social-icon-light" src="images/Pasted image (3).png" alt="LinkedIn Logo" />LinkedIn</a
         >
         <a href="https://github.com/aldisaivamshi-cpu"
-          ><img src="images/Pasted image (4).png" alt="GitHub Logo" />GitHub</a
+          ><img class="social-icon-light" src="images/Pasted image (4).png" alt="GitHub Logo" />GitHub</a
         >
         <a href="https://www.instagram.com/sai_vamshi005"
-          ><img src="images/Pasted image (2).png" alt="Instagram Logo" />Instagram</a
+          ><img class="social-icon-light" src="images/Pasted image (2).png" alt="Instagram Logo" />Instagram</a
         >
       </div>
-
-      </footer>
+    </footer>
   </body>
 </html>
