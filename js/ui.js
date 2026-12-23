@@ -203,10 +203,11 @@ function renderMyProgress(state) {
     if (prog) prog.value = value;
   });
 
-  const frontendDone = PART_1_IDS_FOR_PROGRESS.reduce((sum, id) => {
+  const frontendTrackIds = PART_1_CHAPTERS.map((chapter) => chapter.id);
+  const frontendDone = frontendTrackIds.reduce((sum, id) => {
     return sum + (state.chapters[id]?.completed ? 14 : new Set(state.chapters[id]?.lessonsDone ?? []).size);
   }, 0);
-  const frontendTotal = PART_1_IDS_FOR_PROGRESS.size * 14;
+  const frontendTotal = frontendTrackIds.length * 14;
   const frontendPercent = Math.round((frontendDone / frontendTotal) * 100);
   const overallProgress = document.querySelector('[data-lesson-overall]');
   const overallLabel = document.querySelector('[data-lesson-percent]');
