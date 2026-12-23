@@ -1,12 +1,12 @@
-import { PART_2_IDS } from './js/curriculum.js?v=lessonprogress';
-import { isPart2Unlocked, toggleChapterCompletion, toggleLessonCompletion } from './js/progress.js?v=lessonprogress';
-import { loadProgress, saveProgress } from './js/storage.js?v=lessonprogress';
+import { PART_2_IDS } from './js/curriculum.js?v=lessonprogress2';
+import { isPart2Unlocked, toggleChapterCompletion, toggleLessonCompletion } from './js/progress.js?v=lessonprogress2';
+import { loadProgress, saveProgress } from './js/storage.js?v=lessonprogress2';
 import {
   handleLockedMissionClick,
   initMobileMenus,
   renderAll,
   showToast,
-} from './js/ui.js?v=lessonprogress';
+} from './js/ui.js?v=lessonprogress2';
 
 const PART_2_SET = new Set(PART_2_IDS);
 
