@@ -1,4 +1,4 @@
-import { ALL_CHAPTERS, CHAPTER_BY_ID, getAdjacentChapters, PART_1_CHAPTERS, PART_2_IDS, FRONTEND_LEVELS, FRONTEND_LESSONS_PER_TRACK } from './curriculum.js?v=courselevels1';
+import { ALL_CHAPTERS, CHAPTER_BY_ID, getAdjacentChapters, PART_1_CHAPTERS, PART_2_IDS, FRONTEND_LEVELS, FRONTEND_LESSONS_PER_TRACK } from './curriculum.js?v=courselevels2';
 import {
   getMissingPart1Chapters,
   getNextChapter,
@@ -7,7 +7,7 @@ import {
   isPart2Unlocked,
   getTrackLessonStats,
   getTrackLessonTotal,
-} from './progress.js?v=courselevels1';
+} from './progress.js?v=courselevels2';
 
 const $$ = (selector, root = document) => root.querySelectorAll(selector);
 const PART_1_IDS_FOR_PROGRESS = new Set(PART_1_CHAPTERS.map((chapter) => chapter.id));
