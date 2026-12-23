@@ -1,11 +1,13 @@
-import { ALL_CHAPTERS, CHAPTER_BY_ID, getAdjacentChapters, PART_1_CHAPTERS, PART_2_IDS } from './curriculum.js?v=lessonprogress';
+import { ALL_CHAPTERS, CHAPTER_BY_ID, getAdjacentChapters, PART_1_CHAPTERS, PART_2_IDS, FRONTEND_LEVELS, FRONTEND_LESSONS_PER_TRACK } from './curriculum.js?v=courselevels1';
 import {
   getMissingPart1Chapters,
   getNextChapter,
   getOverallStats,
   getPartStats,
   isPart2Unlocked,
-} from './progress.js';
+  getTrackLessonStats,
+  getTrackLessonTotal,
+} from './progress.js?v=courselevels1';
 
 const $$ = (selector, root = document) => root.querySelectorAll(selector);
 const PART_1_IDS_FOR_PROGRESS = new Set(PART_1_CHAPTERS.map((chapter) => chapter.id));
@@ -189,25 +191,31 @@ function renderMyProgress(state) {
 
   $$('[data-skill]').forEach((li) => {
     const id = li.dataset.skill;
-    const completedLessons = state.chapters[id]?.completed
-      ? 14
-      : new Set(state.chapters[id]?.lessonsDone ?? []).size;
-    const value = PART_1_IDS_FOR_PROGRESS.has(id)
-      ? Math.round((completedLessons / 14) * 100)
+    const isFrontend = PART_1_IDS_FOR_PROGRESS.has(id);
+    const levels = isFrontend ? getTrackLessonStats(state, id) : [];
+    const completedLessons = isFrontend ? getTrackLessonTotal(state, id) : 0;
+    const value = isFrontend
+      ? Math.round((completedLessons / FRONTEND_LESSONS_PER_TRACK) * 100)
       : state.chapters[id]?.completed ? 100 : 0;
     const span = li.querySelector('span');
-    const prog = li.querySelector('progress');
-    if (span) span.textContent = PART_1_IDS_FOR_PROGRESS.has(id)
-      ? `${completedLessons} / 14 lessons · ${value}%`
+    const prog = li.querySelector('[data-track-progress]') || li.querySelector('progress');
+    if (span) span.textContent = isFrontend
+      ? `${completedLessons} / ${FRONTEND_LESSONS_PER_TRACK} lessons · ${value}%`
       : `${value}%`;
     if (prog) prog.value = value;
+    levels.forEach((level) => {
+      const levelProgress = li.querySelector(`[data-track-level="${level.id}"]`);
+      const levelText = li.querySelector(`[data-track-level-text="${level.id}"]`);
+      if (levelProgress) levelProgress.value = level.percent;
+      if (levelText) levelText.textContent = `${level.title}: ${level.done}/${level.total} (${level.percent}%)`;
+    });
   });
 
   const frontendTrackIds = PART_1_CHAPTERS.map((chapter) => chapter.id);
   const frontendDone = frontendTrackIds.reduce((sum, id) => {
-    return sum + (state.chapters[id]?.completed ? 14 : new Set(state.chapters[id]?.lessonsDone ?? []).size);
+    return sum + getTrackLessonTotal(state, id);
   }, 0);
-  const frontendTotal = frontendTrackIds.length * 14;
+  const frontendTotal = frontendTrackIds.length * FRONTEND_LESSONS_PER_TRACK;
   const frontendPercent = Math.round((frontendDone / frontendTotal) * 100);
   const overallProgress = document.querySelector('[data-lesson-overall]');
   const overallLabel = document.querySelector('[data-lesson-percent]');
@@ -220,15 +228,19 @@ function renderMyProgress(state) {
   const frontendContinue = document.querySelector('[data-frontend-continue]');
   if (frontendContinue) {
     const nextTrack = PART_1_CHAPTERS.find((chapter) => {
-      const entry = state.chapters[chapter.id];
-      return !entry?.completed && new Set(entry?.lessonsDone ?? []).size < 14;
+      return getTrackLessonTotal(state, chapter.id) < FRONTEND_LESSONS_PER_TRACK;
     });
     if (nextTrack) {
+      const levels = getTrackLessonStats(state, nextTrack.id);
+      const level = levels.find((item) => item.done < item.total);
       const completed = new Set(state.chapters[nextTrack.id]?.lessonsDone ?? []);
-      const nextLesson = Array.from({ length: 14 }, (_, index) => String(index + 1))
-        .find((number) => !completed.has(number)) ?? '1';
-      frontendContinue.href = `${nextTrack.url}#topic-${nextTrack.id}-${nextLesson}`;
-      frontendContinue.textContent = `Continue ${nextTrack.title.replace(/\d+$/, '').trim()} · Lesson ${nextLesson}`;
+      const lesson = Array.from({ length: level.total }, (_, index) => `${level.prefix}${index + 1}`)
+        .find((key) => !completed.has(key)) ?? `${level.prefix}1`;
+      const url = level.id === 'foundation'
+        ? nextTrack.url
+        : `learn-${nextTrack.id}-${level.id}.html`;
+      frontendContinue.href = `${url}#topic-${nextTrack.id}-${lesson}`;
+      frontendContinue.textContent = `Continue ${nextTrack.title.replace(/\d+$/, '').trim()} · ${level.title} ${lesson.replace(/^[ia]-/, '')}`;
     } else {
       frontendContinue.href = 'mission.html#frontend';
       frontendContinue.textContent = 'Frontend complete';
@@ -400,11 +412,11 @@ export function renderAll(state) {
 
   const lessonMain = document.querySelector('main.lesson[data-chapter-id]');
   if (lessonMain && PART_1_IDS_FOR_PROGRESS.has(lessonMain.dataset.chapterId)) {
-    const chapter = state.chapters[lessonMain.dataset.chapterId];
-    const completedLessons = chapter?.completed ? 14 : new Set(chapter?.lessonsDone ?? []).size;
+    const level = getTrackLessonStats(state, lessonMain.dataset.chapterId)
+      .find((item) => item.id === (lessonMain.dataset.courseLevel || 'foundation'));
     const summary = lessonMain.querySelector('[data-track-summary]');
     if (summary) {
-      summary.textContent = `${completedLessons} of 14 lessons complete. Mark each lesson complete as you finish it; quizzes and projects are optional.`;
+      summary.textContent = `${level.done} of ${level.total} ${level.title} lessons complete. Mark each lesson complete as you finish it; quizzes and projects are optional.`;
     }
   }
 

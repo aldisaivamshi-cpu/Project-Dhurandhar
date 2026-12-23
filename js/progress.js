@@ -6,6 +6,7 @@ import {
   PART_1_IDS,
   PART_2_CHAPTERS,
   PART_2_IDS,
+  FRONTEND_LEVELS,
 } from './curriculum.js';
 
 export function isPart2Unlocked(state) {
@@ -66,6 +67,26 @@ export function computeXp(state) {
   }, 0);
 }
 
+export function getTrackLessonStats(state, chapterId) {
+  const chapterState = state?.chapters?.[chapterId];
+  const done = new Set(chapterState?.lessonsDone ?? []);
+  return FRONTEND_LEVELS.map((level) => {
+    const completed = chapterState?.completed
+      ? level.total
+      : Array.from({ length: level.total }, (_, index) => `${level.prefix}${index + 1}`)
+        .filter((key) => done.has(key)).length;
+    return {
+      ...level,
+      done: completed,
+      percent: Math.round((completed / level.total) * 100),
+    };
+  });
+}
+
+export function getTrackLessonTotal(state, chapterId) {
+  return getTrackLessonStats(state, chapterId).reduce((sum, level) => sum + level.done, 0);
+}
+
 export function toggleChapterCompletion(state, chapterId) {
   const chapter = CHAPTER_BY_ID[chapterId];
   if (!chapter) {
@@ -96,12 +117,15 @@ export function toggleChapterCompletion(state, chapterId) {
 
 export function toggleLessonCompletion(state, chapterId, lessonId) {
   const chapter = CHAPTER_BY_ID[chapterId];
-  if (!chapter || chapter.part !== 1 || !/^\d+$/.test(String(lessonId))) {
+  const match = /^(?:(i|a)-)?(\d+)$/.exec(String(lessonId));
+  if (!chapter || chapter.part !== 1 || !match) {
     return { state, changed: false };
   }
 
-  const number = Number(lessonId);
-  if (number < 1 || number > 14) return { state, changed: false };
+  const prefix = match[1] === 'i' ? 'i-' : match[1] === 'a' ? 'a-' : '';
+  const level = FRONTEND_LEVELS.find((item) => item.prefix === prefix);
+  const number = Number(match[2]);
+  if (!level || number < 1 || number > level.total) return { state, changed: false };
 
   const nextState = structuredClone(state);
   const current = nextState.chapters[chapterId] ?? {
@@ -110,15 +134,15 @@ export function toggleLessonCompletion(state, chapterId, lessonId) {
     lessonsDone: [],
   };
   const done = new Set(current.lessonsDone ?? []);
-  if (current.completed && done.size === 0) {
-    for (let index = 1; index <= 14; index += 1) done.add(String(index));
-  }
-  const key = String(number);
+  const key = `${prefix}${number}`;
   if (done.has(key)) done.delete(key);
   else done.add(key);
 
   const lessonsDone = [...done].sort((a, b) => Number(a) - Number(b));
-  const completed = lessonsDone.length === 14;
+  const completed = FRONTEND_LEVELS.every((item) => {
+    return Array.from({ length: item.total }, (_, index) => `${item.prefix}${index + 1}`)
+      .every((lessonKey) => done.has(lessonKey));
+  });
   nextState.chapters[chapterId] = {
     ...current,
     lessonsDone,

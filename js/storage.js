@@ -1,4 +1,4 @@
-import { ALL_IDS } from './curriculum.js';
+import { ALL_IDS, FRONTEND_LEVELS } from './curriculum.js';
 
 // Demo progress only: localStorage can be edited by anyone; server-side verification
 // will be enforced when the FastAPI + PostgreSQL backend is added.
@@ -37,13 +37,30 @@ export function sanitizeState(raw) {
     for (const id of ALL_IDS) {
       const entry = raw.chapters[id];
       if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
-        base.chapters[id] = {
-          completed: Boolean(entry.completed),
-          completedAt: typeof entry.completedAt === 'string' ? entry.completedAt : null,
-          lessonsDone: Array.isArray(entry.lessonsDone)
-            ? [...new Set(entry.lessonsDone.filter((item) => typeof item === 'string' && /^(?:[1-9]|1[0-4])$/.test(item)))]
-            : [],
-        };
+        const lessonsDone = Array.isArray(entry.lessonsDone)
+          ? [...new Set(entry.lessonsDone.filter((item) => typeof item === 'string' && /^(?:[1-9]|1[0-4]|i-[1-8]|a-[1-8])$/.test(item)))]
+          : [];
+        if (['html', 'css', 'javascript', 'react'].includes(id)) {
+          if (Boolean(entry.completed) && lessonsDone.length === 0) {
+            lessonsDone.push(...Array.from({ length: 14 }, (_, index) => String(index + 1)));
+          }
+          const done = new Set(lessonsDone);
+          const allDone = FRONTEND_LEVELS.every((level) => {
+            return Array.from({ length: level.total }, (_, index) => `${level.prefix}${index + 1}`)
+              .every((key) => done.has(key));
+          });
+          base.chapters[id] = {
+            completed: allDone,
+            completedAt: allDone && typeof entry.completedAt === 'string' ? entry.completedAt : null,
+            lessonsDone,
+          };
+        } else {
+          base.chapters[id] = {
+            completed: Boolean(entry.completed),
+            completedAt: typeof entry.completedAt === 'string' ? entry.completedAt : null,
+            lessonsDone,
+          };
+        }
       }
     }
   }
@@ -63,10 +80,11 @@ function migrateLegacyArray(legacyArray) {
   const migrated = createDefaultState();
   for (const item of legacyArray) {
     if (typeof item === 'string' && VALID_ID_SET.has(item)) {
+      const isFrontend = ['html', 'css', 'javascript', 'react'].includes(item);
       migrated.chapters[item] = {
-        completed: true,
+        completed: !isFrontend,
         completedAt: null,
-        lessonsDone: [],
+        lessonsDone: isFrontend ? Array.from({ length: 14 }, (_, index) => String(index + 1)) : [],
       };
     }
   }

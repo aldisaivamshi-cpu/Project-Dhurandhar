@@ -13,6 +13,14 @@ export const PART_2_CHAPTERS = [
   { id: 'authentication', title: 'Authentication', url: 'learn-authentication.html', part: 2, xp: 120 },
 ];
 
+export const FRONTEND_LEVELS = [
+  { id: 'foundation', title: 'Foundation', prefix: '', total: 14 },
+  { id: 'intermediate', title: 'Intermediate', prefix: 'i-', total: 8 },
+  { id: 'advanced', title: 'Advanced', prefix: 'a-', total: 8 },
+];
+
+export const FRONTEND_LESSONS_PER_TRACK = FRONTEND_LEVELS.reduce((sum, level) => sum + level.total, 0);
+
 export const ALL_CHAPTERS = [...PART_1_CHAPTERS, ...PART_2_CHAPTERS];
 export const PART_1_IDS = PART_1_CHAPTERS.map((c) => c.id);
 export const PART_2_IDS = PART_2_CHAPTERS.map((c) => c.id);
