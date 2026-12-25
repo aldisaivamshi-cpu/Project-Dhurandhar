@@ -1,8 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://aldisaivamshi.github.io/Project-Dhurandhar/</loc>
   </url>
+
   <url>
     <loc>https://aldisaivamshi.github.io/Project-Dhurandhar/mission.html</loc>
   </url>
+
+  <url>
+    <loc>https://aldisaivamshi.github.io/Project-Dhurandhar/my_progress.html</loc>
+  </url>
+
 </urlset>
