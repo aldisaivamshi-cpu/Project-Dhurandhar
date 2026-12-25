@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aldisaivamshi-cpu.github.io/Project-Dhurandhar/sitemap.xml
+Sitemap: https://aldisaivamshi.github.io/Project-Dhurandhar/sitemap.xml
